@@ -1,0 +1,2975 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>FBMS1 Final Study Guide (Essentials Edition) — Core Mechanisms — Interactive Tabbed Self-Study Companion</title>
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('sf10-ess1-theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch (e) {}
+  })();
+</script>
+<style>
+  :root {
+    --paper: #F3F4F1;
+    --surface: #FFFFFF;
+    --ink: #1B1F1E;
+    --muted: #5B625D;
+    --line: #D3D6D0;
+    --acc: #1F5057;
+    --acc-wash: #1F505714;
+    --acc2: #96591B;
+    --fyi: #8E4A3E;
+    --good: #2F6B45;
+    --bad: #9C4238;
+    --good-wash: #2F6B4514;
+    --bad-wash: #9C423814;
+    --cat1: #2A6BB0;
+    --cat2: #B0307C;
+    --cat3: #786500;
+    --cat4: #6B4BB8;
+    --radius: 3px;
+
+    --font-display: "Iowan Old Style", "Sitka Small", "Book Antiqua", Palatino, Georgia, serif;
+    --font-body: Charter, "Sitka Text", Georgia, "Times New Roman", serif;
+    --font-ui: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: ui-monospace, "SF Mono", "Cascadia Code", Consolas, monospace;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #12161A;
+      --surface: #181D21;
+      --ink: #E7EAE6;
+      --muted: #97A39C;
+      --line: #2A322F;
+      --acc: #74AEB4;
+      --acc-wash: #74AEB41c;
+      --acc2: #D49D6A;
+      --fyi: #CE9187;
+      --good: #6FA37D;
+      --bad: #C97A6E;
+      --good-wash: #6FA37D1c;
+      --bad-wash: #C97A6E1c;
+      --cat1: #7FB2E5;
+      --cat2: #E08ABB;
+      --cat3: #CDB65A;
+      --cat4: #B3A0EC;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --paper: #12161A;
+    --surface: #181D21;
+    --ink: #E7EAE6;
+    --muted: #97A39C;
+    --line: #2A322F;
+    --acc: #74AEB4;
+    --acc-wash: #74AEB41c;
+    --acc2: #D49D6A;
+    --fyi: #CE9187;
+    --good: #6FA37D;
+    --bad: #C97A6E;
+    --good-wash: #6FA37D1c;
+    --bad-wash: #C97A6E1c;
+    --cat1: #7FB2E5;
+    --cat2: #E08ABB;
+    --cat3: #CDB65A;
+    --cat4: #B3A0EC;
+  }
+
+  * { box-sizing: border-box; }
+  html {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+  }
+  body { margin: 0; padding: 0; }
+
+  /* ---------- Sticky Header & Topbar ---------- */
+  header.top {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+  .top-inner {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .top-title {
+    font-family: var(--font-ui);
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--ink);
+    display: flex;
+    flex-direction: column;
+  }
+  .top-title small {
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: var(--muted);
+  }
+  .top-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  #progress {
+    font-family: var(--font-ui);
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  /* Universal Touch Latency & Focus Reset */
+  .btn-ui, .btn-check, .btn-reset, .tab-btn, a.subnav-link, a.sec-link {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  .btn-ui {
+    font-family: var(--font-ui);
+    font-size: 0.8rem;
+    font-weight: 600;
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 4px 10px;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .btn-ui:hover {
+    background: var(--paper);
+    border-color: var(--acc);
+  }
+  .btn-ui.btn-danger {
+    background: var(--bad);
+    color: #FFFFFF;
+    border-color: var(--bad);
+  }
+  .btn-ui.btn-success {
+    background: var(--good);
+    color: #FFFFFF;
+    border-color: var(--good);
+  }
+
+  /* ---------- Tab Navigation Bar ---------- */
+  .tab-nav-bar {
+    display: flex;
+    gap: 4px;
+    width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tab-nav-bar::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    flex: 1 1 0;
+    min-width: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    font-family: var(--font-ui);
+    font-size: 0.76rem;
+    font-weight: 600;
+    padding: 6px 6px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--muted);
+    border-radius: var(--radius);
+    cursor: pointer;
+    white-space: normal;
+    line-height: 1.2;
+    text-align: center;
+    word-break: normal;
+    transition: all 0.15s ease;
+  }
+  .tab-btn:hover {
+    color: var(--ink);
+    border-color: var(--acc);
+  }
+  .tab-btn.active {
+    background: var(--acc);
+    color: #FFFFFF;
+    border-color: var(--acc);
+  }
+  .tab-title {
+    display: inline;
+  }
+  .tab-badge {
+    display: inline-block;
+    padding: 1px 5px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    border-radius: 10px;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.2;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background 0.15s, color 0.15s;
+  }
+  .tab-btn.active .tab-badge {
+    background: rgba(255, 255, 255, 0.25);
+    color: #FFFFFF;
+  }
+  .tab-badge.done {
+    background: var(--good);
+    color: #FFFFFF;
+  }
+  .tab-btn.active .tab-badge.done {
+    background: #FFFFFF;
+    color: var(--good);
+  }
+
+  /* ---------- Subnav Anchor Bar ---------- */
+  .subnav-bar {
+    display: none;
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 6px 20px 8px;
+    gap: 12px;
+    align-items: center;
+    overflow-x: auto;
+    scrollbar-width: none;
+    font-family: var(--font-ui);
+    font-size: 0.78rem;
+    border-top: 1px dashed var(--line);
+  }
+  .subnav-bar::-webkit-scrollbar { display: none; }
+  .subnav-bar.active { display: flex; }
+  .subnav-label {
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-size: 0.7rem;
+    white-space: nowrap;
+  }
+  .subnav-link {
+    color: var(--muted);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.15s;
+    font-weight: 500;
+  }
+  .subnav-link:hover {
+    color: var(--acc);
+    text-decoration: underline;
+  }
+
+  /* ---------- Page Layout (Monograph §3.B) ---------- */
+  main.page {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 24px 20px 120px;
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; animation: fadeIn 0.15s ease-in-out; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ---------- Typography & Section Design ---------- */
+  .unit-eyebrow {
+    font-family: var(--font-ui);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--acc);
+    margin-bottom: 6px;
+  }
+  h1 {
+    font-family: var(--font-display);
+    font-size: 1.85rem;
+    font-weight: 700;
+    line-height: 1.25;
+    margin: 0 0 10px;
+    color: var(--ink);
+  }
+  .subtitle {
+    font-size: 1.05rem;
+    color: var(--muted);
+    line-height: 1.45;
+    margin-bottom: 18px;
+  }
+  .intro {
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 24px;
+    color: var(--ink);
+  }
+  .legend {
+    display: flex;
+    gap: 16px;
+    padding: 8px 12px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    font-family: var(--font-ui);
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-bottom: 28px;
+  }
+  .legend .key { display: inline-flex; align-items: center; gap: 6px; }
+
+  section.topic {
+    margin-top: 36px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+  }
+  section.topic .head h3 {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    margin: 0 0 12px;
+    color: var(--ink);
+    scroll-margin-top: 110px;
+  }
+  p { margin: 0 0 14px; }
+  ul.bullets {
+    margin: 0 0 16px 20px;
+    padding: 0;
+  }
+  ul.bullets li { margin-bottom: 6px; }
+  ol.bullets { margin: 0 0 16px 22px; padding: 0; }
+  ol.bullets li { margin-bottom: 6px; }
+  ul.bullets ul.bullets, ul.bullets ol.bullets, ol.bullets ul.bullets, ol.bullets ol.bullets {
+    margin: 6px 0 6px 18px;
+  }
+  ul.bullets li > p, ol.bullets li > p { margin: 0 0 8px; }
+  ul.bullets li > pre.diagram, ol.bullets li > pre.diagram { margin: 8px 0 10px; }
+
+  /* Guide sub-headings (#### 1.1.1 … ###### Case 1) */
+  h4.sub, h5.sub, h6.sub { scroll-margin-top: 110px; color: var(--ink); }
+  h4.sub {
+    font-family: var(--font-display);
+    font-size: 1.12rem;
+    line-height: 1.3;
+    margin: 28px 0 10px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--line);
+  }
+  h5.sub {
+    font-family: var(--font-ui);
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--acc);
+    margin: 22px 0 8px;
+  }
+  h6.sub {
+    font-family: var(--font-ui);
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--acc2);
+    margin: 18px 0 6px;
+  }
+
+  /* Opening overview card (guide lead-in before section 1) */
+  .overview {
+    margin: 0 0 28px;
+    padding: 16px 18px 4px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--acc);
+    border-radius: var(--radius);
+  }
+  .overview-title {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 10px;
+    color: var(--ink);
+  }
+
+  /* ---------- Board quote & FYI callouts ---------- */
+  blockquote.board {
+    margin: 16px 0;
+    padding: 14px 16px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--acc);
+    border-radius: var(--radius);
+    font-size: 0.96rem;
+  }
+  blockquote.board .label {
+    display: block;
+    font-family: var(--font-ui);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.72rem;
+    color: var(--acc);
+    margin-bottom: 6px;
+    font-weight: 700;
+  }
+  blockquote.board .label sup, .overview-title sup { text-transform: none; letter-spacing: 0; }
+  blockquote.board p:last-child, blockquote.board ul:last-child, blockquote.board ol:last-child { margin-bottom: 0; }
+  blockquote.board blockquote.board { margin: 10px 0; }
+  blockquote.formula {
+    margin: 10px 0 14px;
+    padding: 8px 14px;
+    background: var(--acc-wash);
+    border-left: 3px solid var(--acc2);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    font-size: 0.98rem;
+    overflow-x: auto;
+  }
+  blockquote.formula p { margin: 0 0 6px; }
+  blockquote.formula p:last-child { margin-bottom: 0; }
+  blockquote.board blockquote.formula { background: var(--paper); }
+  aside.fyi {
+    margin: 16px 0;
+    padding: 10px 14px;
+    border-left: 2px solid var(--fyi);
+    background: color-mix(in srgb, var(--fyi) 5%, transparent);
+    border-radius: 0 var(--radius) var(--radius) 0;
+  }
+  aside.fyi .label {
+    display: block;
+    font-family: var(--font-ui);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.68rem;
+    color: var(--fyi);
+    margin-bottom: 4px;
+    font-weight: 700;
+  }
+  aside.fyi p { margin: 0; font-size: 0.92rem; color: var(--muted); }
+
+  /* ---------- Tables ---------- */
+  .table-wrap { overflow-x: auto; margin: 16px 0 22px; }
+  table.se {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 0.92rem;
+  }
+  table.se th, table.se td {
+    text-align: left;
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+  table.se th {
+    font-family: var(--font-ui);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 0.72rem;
+    color: var(--muted);
+    font-weight: 700;
+    background: color-mix(in srgb, var(--line) 25%, transparent);
+  }
+  table.se tr:last-child td { border-bottom: none; }
+  a.sec-link {
+    color: var(--acc);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    font-weight: 500;
+  }
+  a.sec-link:hover { color: var(--acc2); }
+
+  /* ---------- Preformatted Diagrams ---------- */
+  pre.diagram {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    line-height: 1.45;
+    overflow-x: auto;
+    margin: 14px 0 18px;
+    color: var(--ink);
+  }
+
+  /* ---------- Figures (inline SVG replacing an ASCII diagram) ---------- */
+  figure.fig {
+    margin: 14px 0 20px;
+    padding: 10px 12px 6px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow-x: auto;
+  }
+  /* each SVG sets its own max-width / min-width inline; narrow screens scroll instead of shrinking the text */
+  figure.fig svg { display: block; width: 100%; height: auto; margin: 0 auto; }
+  figure.fig figcaption {
+    margin: 8px 2px 4px;
+    font-size: 0.86rem;
+    line-height: 1.5;
+    font-style: italic;
+    color: var(--muted);
+  }
+
+  /* ---------- Quizzes (§4.B) ---------- */
+  .quiz {
+    margin: 22px 0 16px;
+    padding: 16px 18px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+  .quiz-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--font-ui);
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--acc2);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .quiz-label .reviewed {
+    display: none;
+    color: var(--good);
+    font-weight: 700;
+  }
+  .quiz[data-reviewed="true"] .quiz-label .reviewed { display: inline; }
+  .quiz-stem {
+    font-size: 0.98rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--ink);
+  }
+  .quiz-hint {
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-style: italic;
+    margin-bottom: 12px;
+  }
+  ul.quiz-options {
+    list-style: none;
+    margin: 0 0 14px;
+    padding: 0;
+  }
+  ul.quiz-options li {
+    padding: 8px 10px;
+    margin-bottom: 6px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--paper);
+    transition: background 0.15s, border-color 0.15s;
+  }
+  ul.quiz-options li label {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    cursor: pointer;
+    font-size: 0.92rem;
+    user-select: none;
+  }
+  ul.quiz-options li input[type="checkbox"] {
+    margin-top: 3px;
+    cursor: pointer;
+    accent-color: var(--acc);
+  }
+  .quiz-actions {
+    display: flex;
+    gap: 10px;
+  }
+  .btn {
+    font-family: var(--font-ui);
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: var(--radius);
+    border: 1px solid var(--acc);
+    background: var(--acc);
+    color: #FFFFFF;
+    cursor: pointer;
+    transition: opacity 0.15s;
+  }
+  .btn:hover { opacity: 0.9; }
+  .btn.ghost {
+    background: transparent;
+    color: var(--ink);
+    border-color: var(--line);
+  }
+  .btn.ghost:hover {
+    background: var(--paper);
+    border-color: var(--muted);
+  }
+
+  /* Quiz Feedback State */
+  .quiz.evaluated li[data-correct="true"] {
+    background: var(--good-wash);
+    border-color: var(--good);
+  }
+  .quiz.evaluated li[data-correct="true"] label span::after {
+    content: " — Correct";
+    color: var(--good);
+    font-weight: 700;
+    font-size: 0.82rem;
+  }
+  .quiz.evaluated li[data-correct="false"] {
+    background: var(--bad-wash);
+    border-color: var(--bad);
+  }
+  .quiz.evaluated li[data-correct="false"] label span::after {
+    content: " — Incorrect";
+    color: var(--bad);
+    font-weight: 700;
+    font-size: 0.82rem;
+  }
+
+  .quiz-explanation {
+    margin-top: 14px;
+    padding: 12px 14px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    font-size: 0.92rem;
+    line-height: 1.5;
+  }
+  .quiz-explanation .eyebrow {
+    display: block;
+    font-family: var(--font-ui);
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--acc);
+    margin-bottom: 4px;
+  }
+  .quiz-explanation p { margin: 0; }
+
+  /* ---------- Footer Navigation ---------- */
+  .tab-footer-nav {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 48px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+  }
+  footer.end {
+    margin-top: 80px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    text-align: center;
+    font-family: var(--font-ui);
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  footer.end a { color: inherit; }
+
+  /* ---------- Quiz result summary and the student's own picks ---------- */
+  .quiz-result {
+    margin-top: 12px;
+    font-family: var(--font-ui);
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .quiz-result[data-state="perfect"] { color: var(--good); }
+  .quiz-result[data-state="partial"] { color: var(--acc2); }
+  .quiz.evaluated li[data-correct="true"][data-picked="false"] label span::after {
+    content: " — Correct (you missed this one)";
+  }
+  .quiz.evaluated li[data-correct="false"][data-picked="true"] label span::after {
+    content: " — Incorrect (you selected this one)";
+  }
+  .quiz.evaluated li[data-picked="true"] { box-shadow: inset 3px 0 0 var(--ink); }
+
+  /* ---------- Keyboard focus ---------- */
+  .tab-btn:focus-visible, .btn-ui:focus-visible, .btn:focus-visible,
+  a:focus-visible, ul.quiz-options input:focus-visible {
+    outline: 2px solid var(--acc);
+    outline-offset: 2px;
+  }
+
+  /* ---------- Phones: compact header, wrapping tab labels ---------- */
+  @media (max-width: 640px) {
+    .top-inner { padding: 8px 12px; gap: 8px; }
+    .top-title { font-size: 0.85rem; white-space: nowrap; }
+    .top-controls { gap: 6px; }
+    #progress { font-size: 0.74rem; }
+    #progress .prog-l {
+      position: absolute; width: 1px; height: 1px; overflow: hidden;
+      clip: rect(0 0 0 0); white-space: nowrap;
+    }
+    #theme-toggle-label { display: none; }
+    .btn-ui { padding: 4px 8px; }
+    .tab-btn { flex-direction: column; gap: 3px; font-size: 0.7rem; padding: 5px 4px; }
+    .tab-title { overflow-wrap: anywhere; }
+    /* More than five tabs (subsection tabs): two rows of four instead of one row of slivers */
+    .tab-nav-bar.many { flex-wrap: wrap; }
+    .tab-nav-bar.many .tab-btn { flex: 1 1 22%; min-width: min-content; }
+    .tab-nav-bar.many .tab-title { overflow-wrap: normal; }
+    .subnav-bar { padding: 5px 12px 7px; }
+    main.page { padding: 18px 14px 100px; }
+    .tab-footer-nav { flex-wrap: wrap; gap: 10px; }
+    .tab-footer-nav .btn { white-space: normal; text-align: left; }
+  }
+
+  /* ---------- Reduced motion ---------- */
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .tab-panel.active { animation: none; }
+    * { transition: none !important; }
+  }
+
+  /* ---------- Print: every tab in order, light colors, no controls ---------- */
+  @media print {
+    :root, :root:not([data-theme="light"]), :root[data-theme="dark"] {
+      --paper: #FFFFFF; --surface: #FFFFFF; --ink: #000000; --muted: #444444; --line: #BBBBBB;
+      --acc: #1F5057; --acc2: #96591B; --fyi: #8E4A3E; --good: #2F6B45; --bad: #9C4238;
+      --good-wash: transparent; --bad-wash: transparent; --acc-wash: transparent;
+    }
+    html { background: #FFFFFF; font-size: 11pt; scroll-behavior: auto; }
+    header.top { position: static; backdrop-filter: none; -webkit-backdrop-filter: none; }
+    .top-controls, .tab-nav-bar, .subnav-bar, .tab-footer-nav, .quiz-actions { display: none !important; }
+    .tab-panel { display: block !important; animation: none; }
+    .tab-panel + .tab-panel { break-before: page; }
+    figure.fig, table.se, .quiz, pre.diagram, blockquote.board { break-inside: avoid; }
+    figure.fig { overflow: visible; }
+    figure.fig svg { min-width: 0 !important; max-width: 100% !important; }
+    a { color: inherit; text-decoration: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+<div class="top-inner">
+<div class="top-title">
+FBMS1 · 0. Final Review (SG 1–5)
+<small>Essentials Edition · Set 1</small>
+</div>
+<div class="top-controls">
+<span id="progress" role="status" aria-live="polite"><span class="prog-n">0 / 25</span><span class="prog-l"> questions checked</span></span>
+<button id="reset-progress-btn" class="btn-ui" type="button" aria-label="Reset all questions" title="Reset all checked questions and start fresh">↺ Reset</button>
+<button id="theme-toggle" class="btn-ui" type="button" aria-label="Toggle theme">
+<span id="theme-toggle-icon" aria-hidden="true">☀︎</span>
+<span id="theme-toggle-label">Light</span>
+</button>
+</div>
+</div>
+<!-- Tab Navigation Row -->
+<div class="top-inner" style="padding-top: 2px; padding-bottom: 8px;">
+<div class="tab-nav-bar" role="tablist" aria-label="FBMS1 Final Review — Core Mechanisms (Easy 25), Essentials Edition Sections">
+<button class="tab-btn active" role="tab" aria-selected="true" aria-controls="tab-1-passivetransport" tabindex="0" data-tab-target="tab-1-passivetransport" id="btn-tab-1-passivetransport" title="Section 1 · 1. Passive Transport">
+<span class="tab-title">1 · Passive Transport</span> <span class="tab-badge" id="badge-p1">0/5</span>
+</button>
+<button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-2-activetransport" tabindex="-1" data-tab-target="tab-2-activetransport" id="btn-tab-2-activetransport" title="Section 2 · 2. Active Transport">
+<span class="tab-title">2 · Active Transport</span> <span class="tab-badge" id="badge-p2">0/6</span>
+</button>
+<button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-3-receptors" tabindex="-1" data-tab-target="tab-3-receptors" id="btn-tab-3-receptors" title="Section 3 · 3. Receptors">
+<span class="tab-title">3 · Receptors</span> <span class="tab-badge" id="badge-p3">0/6</span>
+</button>
+<button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-4-neurons" tabindex="-1" data-tab-target="tab-4-neurons" id="btn-tab-4-neurons" title="Section 4 · 4. Neurons">
+<span class="tab-title">4 · Neurons</span> <span class="tab-badge" id="badge-p4">0/3</span>
+</button>
+<button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-5-muscle" tabindex="-1" data-tab-target="tab-5-muscle" id="btn-tab-5-muscle" title="Section 5 · 5. Muscle Cells">
+<span class="tab-title">5 · Muscle</span> <span class="tab-badge" id="badge-p5">0/5</span>
+</button>
+</div>
+</div>
+<!-- Dynamic Subnav Bars for each Tab -->
+<nav class="subnav-bar active" id="subnav-tab-1-passivetransport" data-tab-for="tab-1-passivetransport" aria-label="Passive Transport Subtopics">
+<span class="subnav-label">Section 1:</span>
+<a class="subnav-link" href="#sec1-1" title="1.1 Blood-Brain Barrier Penetration &amp; Drug Design">1.1 Blood-Brain Barrier Penetration…</a> <a class="subnav-link" href="#sec1-2" title="1.2 Electrochemical Driving Force &amp; Ion Direction">1.2 Electrochemical Driving Force…</a> <a class="subnav-link" href="#sec1-3" title="1.3 Channel Gating: Ligand-Gated vs. Metabolically Gated">1.3 Channel Gating</a> <a class="subnav-link" href="#sec1-4" title="1.4 Carrier Kinetics &amp; GLUT4 Trafficking">1.4 Carrier Kinetics &amp; GLUT4…</a>
+</nav>
+<nav class="subnav-bar" id="subnav-tab-2-activetransport" data-tab-for="tab-2-activetransport" aria-label="Active Transport Subtopics">
+<span class="subnav-label">Section 2:</span>
+<a class="subnav-link" href="#sec2-1" title="2.1 Primary Active Efflux: P-gp vs. Permanent Charge">2.1 Primary Active Efflux</a> <a class="subnav-link" href="#sec2-2" title="2.2 Secondary Active Coupling: Na⁺/K⁺ Pump &amp; NCX">2.2 Secondary Active Coupling</a> <a class="subnav-link" href="#sec2-3" title="2.3 Vesicular Secretion &amp; Exocytic Kinetics">2.3 Vesicular Secretion &amp; Exocytic…</a> <a class="subnav-link" href="#sec2-4" title="2.4 Osmolarity, Tonicity, &amp; Cell Volume">2.4 Osmolarity, Tonicity, &amp; Cell…</a>
+</nav>
+<nav class="subnav-bar" id="subnav-tab-3-receptors" data-tab-for="tab-3-receptors" aria-label="Receptors Subtopics">
+<span class="subnav-label">Section 3:</span>
+<a class="subnav-link" href="#sec3-1" title="3.1 Ionotropic Receptors: NMDA Coincidence Detection">3.1 Ionotropic Receptors</a> <a class="subnav-link" href="#sec3-2" title="3.2 Metabotropic GPCRs &amp; the G-Protein Cycle">3.2 Metabotropic GPCRs &amp; the G-Protein…</a> <a class="subnav-link" href="#sec3-3" title="3.3 Catalytic Receptors &amp; Neprilysin Inhibition">3.3 Catalytic Receptors &amp; Neprilysin…</a> <a class="subnav-link" href="#sec3-4" title="3.4 Nuclear Receptors &amp; Genomic Time Course">3.4 Nuclear Receptors &amp; Genomic Time…</a> <a class="subnav-link" href="#sec3-5" title="3.5 Soluble Guanylyl Cyclase &amp; Endothelial NO">3.5 Soluble Guanylyl Cyclase…</a> <a class="subnav-link" href="#sec3-6" title="3.6 Intracellular TAAR1 &amp; Releaser Entry">3.6 Intracellular TAAR1 &amp; Releaser…</a>
+</nav>
+<nav class="subnav-bar" id="subnav-tab-4-neurons" data-tab-for="tab-4-neurons" aria-label="Neurons Subtopics">
+<span class="subnav-label">Section 4:</span>
+<a class="subnav-link" href="#sec4-1" title="4.1 Peripheral Wiring: Somatic vs. Autonomic Pathways">4.1 Peripheral Wiring</a> <a class="subnav-link" href="#sec4-2" title="4.2 Peripheral Pain Channels: Naᵥ1.7 &amp; Naᵥ1.8">4.2 Peripheral Pain Channels</a> <a class="subnav-link" href="#sec4-3" title="4.3 Electrical vs. Chemical Synapses">4.3 Electrical vs. Chemical Synapses</a>
+</nav>
+<nav class="subnav-bar" id="subnav-tab-5-muscle" data-tab-for="tab-5-muscle" aria-label="Muscle Subtopics">
+<span class="subnav-label">Section 5:</span>
+<a class="subnav-link" href="#sec5-1" title="5.1 Neuromuscular Junction ACh Synthesis &amp; Loading">5.1 Neuromuscular Junction ACh…</a> <a class="subnav-link" href="#sec5-2" title="5.2 Ventricular Action Potential &amp; Prevention of Tetanus">5.2 Ventricular Action Potential…</a> <a class="subnav-link" href="#sec5-3" title="5.3 Cardiac Drugs: Lidocaine &amp; β-Blockers">5.3 Cardiac Drugs</a> <a class="subnav-link" href="#sec5-4" title="5.4 Smooth Muscle Coupling &amp; Activation Routes">5.4 Smooth Muscle Coupling…</a> <a class="subnav-link" href="#sec5-5" title="5.5 β-Adrenoceptor Selectivity in Heart vs. Airways">5.5 β-Adrenoceptor Selectivity…</a>
+</nav>
+</header>
+
+<main class="page">
+<!-- TAB 1: 1. Passive Transport -->
+<div class="tab-panel active" id="tab-1-passivetransport" role="tabpanel" aria-labelledby="btn-tab-1-passivetransport">
+<div class="overview">
+<div class="overview-title">FBMS1 Block B — Core Mechanisms</div>
+<p>Foundational pharmacology rests on five linked pillars: passive membrane crossing, active solute and water handling, receptor signaling, neuronal wiring, and muscle contraction. Mastering these core mechanisms lets you predict drug onset, tissue selectivity, interactions, and adverse effects from first principles.</p>
+</div>
+
+<div class="unit-eyebrow">Section 1 · Passive Transport</div>
+<div class="lede">
+<h1>1. Passive Transport</h1>
+</div>
+
+<blockquote class="board">
+<span class="label">Big picture</span>
+<ul class="bullets">
+<li>Passive transport costs no ATP; molecules move downhill down their chemical or electrochemical gradient.</li>
+<li>Tight junctions seal the blood-brain barrier (BBB), so lipid solubility, permanent charge, or a specific carrier decides whether a drug reaches the brain.</li>
+<li>Channel gating tells you what opens a pore, while carrier kinetics (Vₘₐₓ and Kₘ) explain how changing carrier count speeds transport.</li>
+</ul>
+</blockquote>
+
+<section class="topic" id="sec1-1">
+<div class="head">
+<h3 id="s-1-1">1.1 Blood-Brain Barrier Penetration &amp; Drug Design</h3>
+</div>
+<p>Brain capillaries are sealed by tight junctions with no paracellular gaps, so drugs must cross endothelial membranes directly or ride a dedicated carrier.</p>
+<ul class="bullets">
+<li><strong>No paracellular route:</strong> Unlike many peripheral capillaries, BBB endothelial cells lack open gaps between cells. Drugs must take the transcellular route (through the cells).</li>
+<li><strong>Lipophilicity (fat solubility) drives onset:</strong> A drug dissolves into the lipid bilayer mainly in its uncharged form, and polar groups (such as hydroxyls, –OH) slow diffusion.</li>
+<li><strong>Opioid contrast:</strong> Fentanyl (pKₐ ≈ 8.4) is highly lipophilic and crosses the BBB within minutes. Morphine (pKₐ ≈ 8.0) has two polar hydroxyl groups that slow its passive diffusion, delaying peak analgesia.</li>
+<li><strong>Common mistake:</strong> Morphine is a slightly weaker base than fentanyl, so morphine actually has a slightly higher uncharged fraction at pH 7.4. Morphine is slower because of its polar hydroxyls, not because it is more ionized or restricted to a saturable carrier.</li>
+</ul>
+<p><em>→ Clinical relevance:</em> Adjusting polarity, permanent charge, or transporter mimicry lets medicinal chemists tune whether a drug enters or stays out of the brain.</p>
+<p>Read the table from left to right to match each BBB delivery problem to the chemical strategy that solves it.</p>
+<div class="table-wrap">
+<table class="se">
+<thead>
+<tr>
+<th>Delivery problem</th>
+<th>Design strategy</th>
+<th>Mechanism</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Polar hydroxyl-rich opioid enters the brain slowly</td>
+<td>Mask hydroxyls as ester prodrugs</td>
+<td>Cuts polarity so simple diffusion speeds up</td>
+<td>Diacetylmorphine (heroin)</td>
+</tr>
+<tr>
+<td>Lipophilic tertiary-amine antagonist reverses central analgesia</td>
+<td>Convert to a quaternary ammonium</td>
+<td>Adds a permanent positive charge that blocks BBB diffusion</td>
+<td>Methylnaltrexone</td>
+</tr>
+<tr>
+<td>Polar amino acid–like drug cannot diffuse across the BBB</td>
+<td>Mimic a large neutral amino acid</td>
+<td>Rides the LAT1 exchanger across the BBB</td>
+<td>Levodopa (L-DOPA)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="quiz" data-quiz="p1-q1">
+<div class="quiz-label">
+<span>Self-Check Quiz · Question 1</span>
+<span class="reviewed">✓ Reviewed</span>
+</div>
+<div class="quiz-stem">Two patients in acute pain each receive an intravenous opioid. Fentanyl (pKₐ ≈ 8.4) reaches peak analgesia within minutes, whereas morphine (pKₐ ≈ 8.0) peaks much later. Which of the following principles partially explain the difference in blood-brain barrier (BBB) penetration and onset?</div>
+<div class="quiz-hint">Select all correct statements (3 of 5 are correct)</div>
+<ul class="quiz-options">
+<li data-correct="false">
+<label>
+<input type="checkbox" />
+<span>Morphine's polar hydroxyl groups make simple diffusion negligible, so it enters the brain mainly through a dedicated carrier</span>
+</label>
+</li>
+<li data-correct="false">
+<label>
+<input type="checkbox" />
+<span>Morphine crosses slowly because it is the stronger base, so a larger fraction of it is protonated and excluded at pH 7.4</span>
+</label>
+</li>
+<li data-correct="true">
+<label>
+<input type="checkbox" />
+<span>The BBB has tight junctions and no paracellular route, so passive entry depends on lipid solubility</span>
+</label>
+</li>
+<li data-correct="true">
+<label>
+<input type="checkbox" />
+<span>Morphine crosses the BBB by simple diffusion more slowly than fentanyl because its two polar hydroxyl groups impede entry into the lipid bilayer</span>
+</label>
+</li>
+<li data-correct="true">
+<label>
+<input type="checkbox" />
+<span>Morphine's lower pKₐ gives it the larger uncharged fraction at pH 7.4, so the gap reflects how lipophilic the uncharged form is, not how much of it exists</span>
+</label>
+</li>
+</ul>
+<div class="quiz-actions">
+<button class="btn btn-check" type="button">Check answers</button>
+<button class="btn ghost btn-reset" type="button" hidden>Try again</button>
+</div>
+<div class="quiz-result" role="status" hidden></div>
+<div class="quiz-explanation" hidden>
+<span class="eyebrow">Why</span>
+<p>The BBB has no gaps between its cells, so a drug must dissolve through them, and the more lipophilic its non-ionized form, the faster it gets in. <strong>Morphine</strong> has two polar <strong>hydroxyl groups</strong> that make partitioning into the bilayer slow, so it peaks late. <strong>Fentanyl</strong> has no hydroxyl groups and is highly lipophilic, so it crosses by simple diffusion within minutes, which explains its faster onset. Ionization does not explain the gap: morphine's lower pKₐ leaves more of it uncharged at pH 7.4 than fentanyl (1.2.2), yet fentanyl crosses far faster, so the lipophilicity of the uncharged form matters more than its amount. The option making morphine enter mainly through a carrier is incorrect because slow entry is not negligible entry. The stronger-base option is incorrect because morphine, with the lower pKₐ, is the weaker base and has the larger uncharged fraction.</p>
+</div>
+</div>
+
+<div class="quiz" data-quiz="p1-q2">
+<div class="quiz-label">
+<span>Self-Check Quiz · Question 2</span>
+<span class="reviewed">✓ Reviewed</span>
+</div>
+<div class="quiz-stem">Three delivery problems: (1) a polar, hydroxyl-rich μ-opioid agonist reaches the brain too slowly; (2) a lipophilic tertiary-amine μ-opioid antagonist relieves opioid-induced constipation but also reverses analgesia; (3) an amino acid–like polar molecule cannot cross the blood-brain barrier (BBB) by simple diffusion. Which design strategies match each problem to a transport-based solution?</div>
+<div class="quiz-hint">Select all correct statements (3 of 5 are correct)</div>
+<ul class="quiz-options">
+<li data-correct="false">
+<label>
+<input type="checkbox" />
+<span>The amino acid–like molecule can pass between brain endothelial cells by the paracellular route, as small polar drugs do at most peripheral capillaries</span>
+</label>
+</li>
+<li data-correct="true">
+<label>
+<input type="checkbox" />
+<span>Masking the polar hydroxyl groups of the agonist as esters raises lipophilicity and speeds BBB crossing by simple diffusion, with esterases later regenerating the active opioid</span>
+</label>
+</li>
+<li data-correct="true">
+<label>
+<input type="checkbox" />
+<span>Designing the amino acid–like molecule as a mimic of a large neutral amino acid lets LAT1 carry it across the BBB, as it carries L-DOPA</span>
+</label>
+</li>
+<li data-correct="true">
+<label>
+<input type="checkbox" />
+<span>Converting the antagonist's tertiary amine into a permanently charged quaternary ammonium prevents simple diffusion across the BBB, confining it to peripheral μ-receptors</span>
+</label>
+</li>
+<li data-correct="false">
+<label>
+<input type="checkbox" />
+<span>Adding a permanent positive charge to the agonist would speed its BBB entry, because the cation is drawn across by the negative membrane potential</span>
+</label>
+</li>
+</ul>
+<div class="quiz-actions">
+<button class="btn btn-check" type="button">Check answers</button>
+<button class="btn ghost btn-reset" type="button" hidden>Try again</button>
+</div>
+<div class="quiz-result" role="status" hidden></div>
+<div class="quiz-explanation" hidden>
+<span class="eyebrow">Why</span>
+<p>Each design lever exploits a different transport rule. For <strong>simple diffusion</strong>, masking polar groups raises lipophilicity and speeds BBB crossing (<strong>diacetylation of morphine → heroin</strong>, regenerated to morphine by esterases), whereas a <strong>permanent positive charge</strong> (quaternary ammonium, as in <strong>methylnaltrexone</strong> from naltrexone) blocks lipid crossing and confines a drug to the periphery. For a <strong>carrier</strong>, the lever is to mimic a large neutral amino acid so that <strong>LAT1</strong> carries the molecule across the BBB, as it carries L-DOPA. The option adding a permanent charge to speed entry is incorrect because charge blocks lipid crossing. The paracellular option is incorrect because the BBB's tight junctions leave no paracellular route for a polar molecule.</p>
+</div>
+</div>
+
+</section>
+
+<section class="topic" id="sec1-2">
+<div class="head">
+<h3 id="s-1-2">1.2 Electrochemical Driving Force &amp; Ion Direction</h3>
+</div>
+<p>When an ion channel opens, the ion moves in whichever direction pulls the membrane potential (Vₘ) toward that ion's own equilibrium potential (E<sub>ion</sub>).</p>
+<blockquote class="formula">
+<p><strong>Driving Force = Vₘ − E<sub>ion</sub></strong></p>
+</blockquote>
+<ul class="bullets">
+<li><strong>Vₘ:</strong> Current membrane voltage (mV; resting membrane potential V<sub>rest</sub> ≈ −70 mV in a typical neuron).</li>
+<li><strong>E<sub>ion</sub>:</strong> Equilibrium potential where electrical and concentration forces balance for that ion (mV).</li>
+</ul>
+<p><em>In plain words:</em> Subtract the ion's equilibrium potential from the current membrane potential. The larger the gap, the harder the push, and the ion always moves to pull Vₘ closer to E<sub>ion</sub>.</p>
+<ul class="bullets">
+<li><strong>Worked check at V<sub>rest</sub> = −70 mV:</strong>
+<ul class="bullets">
+<li><strong>Na⁺ (E<sub>Na</sub> ≈ +65 mV):</strong> Pulling −70 mV toward +65 mV requires positive charge entering → <strong>Na⁺ enters</strong>.</li>
+<li><strong>K⁺ (E<sub>K</sub> ≈ −90 mV):</strong> Pulling −70 mV toward −90 mV requires positive charge leaving → <strong>K⁺ leaves</strong>.</li>
+<li><strong>Cl⁻ (E<sub>Cl</sub> ≈ −89 mV):</strong> Pulling −70 mV toward −89 mV requires negative charge entering → <strong>Cl⁻ enters</strong>.</li>
+</ul>
+</li>
+</ul>
+<div class="quiz" data-quiz="p1-q3">
+<div class="quiz-label">
+<span>Self-Check Quiz · Question 3</span>
+<span class="reviewed">✓ Reviewed</span>
+</div>
+<div class="quiz-stem">A neuron rests at −70 mV, with E<sub>K</sub> ≈ −90 mV, E<sub>Na</sub> ≈ +65 mV, and E<sub>Cl</sub> ≈ −89 mV. Which of the following correctly predict whether each ion enters or leaves the cell when its channels open?</div>
+<div class="quiz-hint">Select all correct statements (3 of 5 are correct)</div>
+<ul class="quiz-options">
+<li data-correct="true">
+<label>
+<input type="checkbox" />
+<span>Opening Na⁺ channels lets Na⁺ enter, because both the electrical and the chemical gradients point inward</span>
+</label>
+</li>
+<li data-correct="false">
+<label>
+<input type="checkbox" />
+<span>Opening Na⁺ channels at −70 mV produces little current, because Na⁺ is already near its equilibrium potential</span>
+</label>
+</li>
+<li data-correct="true">
+<label>
+<input type="checkbox" />
+<span>Opening Cl⁻ channels lets Cl⁻ enter, because Vₘ is less negative than E<sub>Cl</sub> (−89 mV), so the chemical gradient favoring entry wins over electrical repulsion</span>
+</label>
+</li>
+<li data-correct="true">
+<label>
+<input type="checkbox" />
+<span>Opening K⁺ channels lets K⁺ leave, because Vₘ (−70 mV) is less negative than E<sub>K</sub> (−90 mV), so the outward concentration gradient wins</span>
+</label>
+</li>
+<li data-correct="false">
+<label>
+<input type="checkbox" />
+<span>Opening Cl⁻ channels gives no net Cl⁻ flow, because E<sub>Cl</sub> and V<sub>rest</sub> are both negative</span>
+</label>
+</li>
+</ul>
+<div class="quiz-actions">
+<button class="btn btn-check" type="button">Check answers</button>
+<button class="btn ghost btn-reset" type="button" hidden>Try again</button>
+</div>
+<div class="quiz-result" role="status" hidden></div>
+<div class="quiz-explanation" hidden>
+<span class="eyebrow">Why</span>
+<p>An ion moves in the direction its <strong>net driving force (Vₘ − E<sub>ion</sub>)</strong> points, and it stops only when Vₘ equals its Nernst potential. For <strong>Na⁺</strong>, Vₘ − E<sub>Na</sub> = −135 mV, so both gradients point inward and Na⁺ enters. For <strong>K⁺</strong>, Vₘ − E<sub>K</sub> = +20 mV, so the outward concentration gradient beats the electrical attraction and K⁺ leaves, even though the inside is negative. For the anion <strong>Cl⁻</strong> the directions reverse: Vₘ is less negative than E<sub>Cl</sub>, so Cl⁻ enters. The option claiming little Na⁺ current is incorrect because Na⁺ is nowhere near its equilibrium potential at −70 mV (E<sub>Na</sub> ≈ +65 mV). The no-net-Cl⁻ option is incorrect because net flow stops only when Vₘ equals E<sub>Cl</sub>; at −70 mV, Vₘ sits about 19 mV positive of E<sub>Cl</sub>, so Cl⁻ enters.</p>
+</div>
+</div>
+
+</section>
+
+<section class="topic" id="sec1-3">
+<div class="head">
+<h3 id="s-1-3">1.3 Channel Gating: Ligand-Gated vs. Metabolically Gated</h3>
+</div>
+<p>Ion channels differ in what stimulus opens or closes their gate and on which side of the membrane that stimulus acts.</p>
+<ul class="bullets">
+<li><strong>Extracellular ligand-gated (ionotropic) channels:</strong> An extracellular neurotransmitter binds directly to the channel protein and opens the pore within milliseconds. Example: <strong>GABA<sub>A</sub></strong> opens a Cl⁻ pore when extracellular γ-aminobutyric acid (GABA) binds the channel itself.</li>
+<li><strong>Intracellular metabolically gated channels:</strong> Intracellular nucleotides gate the pore from inside the cell to couple electrical activity to metabolism. Example: <strong>K<sub>ATP</sub></strong> in pancreatic β-cells is gated from inside by ATP and ADP; rising glucose metabolism raises ATP/ADP and <strong>closes</strong> K<sub>ATP</sub>.</li>
+<li><strong>Contrast with other gates:</strong> Voltage-gated channels (Naᵥ, Caᵥ, Kᵥ) sense membrane voltage; constitutively active leak channels (K2P, ENaC) conduct without needing a gating stimulus.</li>
+<li><strong>Common mistake:</strong> K<sub>ATP</sub> is not an ionotropic receptor opened by extracellular ATP; it responds to intracellular ATP and ADP.</li>
+</ul>
+<div class="quiz" data-quiz="p1-q4">
+<div class="quiz-label">
+<span>Self-Check Quiz · Question 4</span>
+<span class="reviewed">✓ Reviewed</span>
+</div>
+<div class="quiz-stem">Four drugs act on different channels: a local anesthetic (Naᵥ), a benzodiazepine (GABA<sub>A</sub>), a sulfonylurea (K<sub>ATP</sub>), and a potassium-sparing diuretic (ENaC). Which of the following correctly describe how these channels are gated?</div>
+<div class="quiz-hint">Select all correct statements (3 of 5 are correct)</div>
+<ul class="quiz-options">
+<li data-correct="true">
+<label>
+<input type="checkbox" />
+<span>A GABA<sub>A</sub> receptor's ligand-binding site and pore are one protein, so GABA changes Vₘ within milliseconds</span>
+</label>
+</li>
+<li data-correct="true">
+<label>
+<input type="checkbox" />
+<span>ENaC is constitutively active, so its output depends mainly on channel number rather than on rapid gating</span>
+</label>
+</li>
+<li data-correct="false">
+<label>
+<input type="checkbox" />
+<span>Naᵥ channels open when an extracellular ligand binds, as GABA<sub>A</sub> receptors do, so they are ionotropic receptors</span>
+</label>
+</li>
+<li data-correct="false">
+<label>
+<input type="checkbox" />
+<span>K<sub>ATP</sub> channels are opened by extracellular ATP binding to the channel, so they are ionotropic receptors</span>
+</label>
+</li>
+<li data-correct="true">
+<label>
+<input type="checkbox" />
+<span>K<sub>ATP</sub> channels are gated from inside the cell by ATP and ADP, so they are intracellular ligand-gated channels</span>
+</label>
+</li>
+</ul>
+<div class="quiz-actions">
+<button class="btn btn-check" type="button">Check answers</button>
+<button class="btn ghost btn-reset" type="button" hidden>Try again</button>
+</div>
+<div class="quiz-result" role="status" hidden></div>
+<div class="quiz-explanation" hidden>
+<span class="eyebrow">Why</span>
+<p>Channels are classified by what opens the gate. <strong>Naᵥ</strong> channels are voltage-gated: depolarization opens them with no ligand. <strong>GABA<sub>A</sub></strong> is an extracellular ligand-gated (ionotropic) receptor: the GABA-binding site and the pore are one protein, so the response comes within milliseconds, unlike second-messenger (metabotropic) receptors. <strong>K<sub>ATP</sub></strong> is gated from the cytosol by the ATP/ADP ratio, so it is an intracellular ligand-gated channel, not an ionotropic receptor. <strong>ENaC</strong> is constitutively active, so its output depends mainly on how many channels sit in the membrane. The ligand-gated Naᵥ option is incorrect because Naᵥ channels are opened by depolarization, with no ligand. The extracellular-ATP option is incorrect because K<sub>ATP</sub> senses nucleotides inside the cell.</p>
+</div>
+</div>
+
+</section>
+
+<section class="topic" id="sec1-4">
+<div class="head">
+<h3 id="s-1-4">1.4 Carrier Kinetics &amp; GLUT4 Trafficking</h3>
+</div>
+<p>Carrier proteins (shuttles) bind polar solutes and flip shape to release them downhill; because the number of carriers is finite, transport follows saturable Michaelis-Menten kinetics.</p>
+<blockquote class="formula">
+<p><strong>Transport Velocity (<em>v</em>) = (Vₘₐₓ · [S]) / (Kₘ + [S])</strong></p>
+</blockquote>
+<ul class="bullets">
+<li><strong>Vₘₐₓ:</strong> Maximum transport rate when every carrier is busy; scales directly with the number of carriers on the cell surface.</li>
+<li><strong>Kₘ:</strong> Solute concentration that gives half-maximal velocity; reflects each carrier's intrinsic binding affinity (lower Kₘ = tighter binding).</li>
+<li><strong>[S]:</strong> Solute concentration on the starting side.</li>
+</ul>
+<p><em>In plain words:</em> Adding more identical carriers raises the ceiling (Vₘₐₓ) without changing how tightly each individual carrier grabs its solute (Kₘ).</p>
+<ul class="bullets">
+<li><strong>Insulin and GLUT4:</strong> Insulin does not hydrolyze ATP at GLUT4, does not change GLUT4 affinity (Kₘ), and does not hold a channel pore open like a benzodiazepine at GABA<sub>A</sub>. Instead, insulin triggers exocytosis of intracellular GLUT4 vesicles into the skeletal muscle plasma membrane.</li>
+<li><strong>Kinetic outcome:</strong> More surface GLUT4 carriers → <strong>↑ Vₘₐₓ</strong> with <strong>Kₘ unchanged</strong> → rapid glucose uptake from blood.</li>
+<li><strong>Pathway:</strong> <code>Insulin → insulin receptor → GLUT4 vesicle exocytosis → ↑ surface GLUT4 → ↑ Vₘₐₓ (Kₘ unchanged) → ↓ blood glucose</code>.</li>
+</ul>
+<p><em>→ Clinical relevance:</em> Within minutes of an intravenous insulin dose, skeletal muscle clears blood glucose rapidly because exocytosis expands Vₘₐₓ without waiting for new protein synthesis.</p>
+<div class="quiz" data-quiz="p1-q5">
+<div class="quiz-label">
+<span>Self-Check Quiz · Question 5</span>
+<span class="reviewed">✓ Reviewed</span>
+</div>
+<div class="quiz-stem">Within minutes of an intravenous insulin dose, a patient's blood glucose falls as skeletal muscle takes up more glucose. Which of the following features of GLUT4 transport explain this rapid clearance?</div>
+<div class="quiz-hint">Select all correct statements (2 of 5 are correct)</div>
+<ul class="quiz-options">
+<li data-correct="false">
+<label>
+<input type="checkbox" />
+<span>Insulin raises glucose uptake by opening the GLUT4 pore more often, a gating effect like benzodiazepines at GABA<sub>A</sub> receptors</span>
+</label>
+</li>
+<li data-correct="true">
+<label>
+<input type="checkbox" />
+<span>In the fasting state most GLUT4 is held in intracellular storage vesicles, so few uniporters are at the cell surface and uptake capacity is low</span>
+</label>
+</li>
+<li data-correct="false">
+<label>
+<input type="checkbox" />
+<span>Insulin switches on GLUT4 gene transcription, so newly made carriers raise surface GLUT4 number</span>
+</label>
+</li>
+<li data-correct="false">
+<label>
+<input type="checkbox" />
+<span>Insulin raises the affinity of each surface GLUT4 carrier for glucose (lowers Kₘ) without changing carrier number</span>
+</label>
+</li>
+<li data-correct="true">
+<label>
+<input type="checkbox" />
+<span>Insulin triggers vesicle exocytosis that adds GLUT4 to the surface, raising Vₘₐₓ while Kₘ stays unchanged</span>
+</label>
+</li>
+</ul>
+<div class="quiz-actions">
+<button class="btn btn-check" type="button">Check answers</button>
+<button class="btn ghost btn-reset" type="button" hidden>Try again</button>
+</div>
+<div class="quiz-result" role="status" hidden></div>
+<div class="quiz-explanation" hidden>
+<span class="eyebrow">Why</span>
+<p>A cell can change how much glucose it takes up by changing the <strong>number</strong> of carriers at its surface. <strong>GLUT4</strong> is a facilitative uniporter in skeletal muscle, heart, and fat. In the fasting state most of it sits in intracellular <strong>storage vesicles (GSVs)</strong>, so few carriers are at the surface and capacity (Vₘₐₓ) is low. Insulin binds its receptor and triggers vesicle exocytosis and fusion, raising surface GLUT4 number and therefore <strong>Vₘₐₓ</strong>; <strong>Kₘ is unchanged</strong> because the carrier itself is unchanged. The transcription option is incorrect because making new carrier protein takes hours, whereas glucose begins to fall within minutes, which fits moving stored carriers to the surface. The affinity option is incorrect because insulin changes carrier number, not each carrier's Kₘ. The gating option is incorrect because a carrier is regulated by its surface number, not by pore opening.</p>
+</div>
+</div>
+
+</section>
+
+<div class="tab-footer-nav">
+<div></div>
+<button class="btn btn-ui next-tab-btn" type="button" data-next-tab="tab-2-activetransport">Next: Section 2 · Active Transport →</button>
+</div>
+</div>
+
+<!-- TAB 2: 2. Active Transport -->
+<div class="tab-panel" id="tab-2-activetransport" role="tabpanel" aria-labelledby="btn-tab-2-activetransport">
+<div class="unit-eyebrow">Section 2 · Active Transport</div>
+<div class="lede">
+<h1>2. Active Transport</h1>
+</div>
+
+<blockquote class="board">
+<span class="label">Big picture</span>
+<ul class="bullets">
+<li>Primary active pumps burn ATP directly; secondary active transporters spend the Na⁺ gradient built by the Na⁺/K⁺ pump.</li>
+<li>Vesicular exocytosis both secretes hormones (insulin) and inserts surface carriers (GLUT4).</li>
+<li>Water follows effective osmoles (solutes that stay on one side); permeant solutes like urea raise osmolarity without keeping a lasting pull on water.</li>
+</ul>
+</blockquote>
+
+<section class="topic" id="sec2-1">
+<div class="head">
+<h3 id="s-2-1">2.1 Primary Active Efflux: P-gp vs. Permanent Charge</h3>
+</div>
+<p>Drugs can stay out of the brain for two distinct reasons: active pumping back into blood by P-glycoprotein (P-gp), or a permanent charge that blocks bilayer entry altogether.</p>
+<ul class="bullets">
+<li><strong>P-glycoprotein (P-gp):</strong> An ATP-driven primary active efflux pump on the luminal (blood-facing) membrane of BBB endothelial cells. It catches lipophilic substrates and pumps them back into blood.</li>
+<li><strong>Loperamide:</strong> A lipophilic peripheral opioid agonist that enters brain endothelial cells but is expelled by P-gp. Blocking P-gp (for example with <strong>quinidine</strong>) removes that efflux shield and lets loperamide reach central opioid receptors.</li>
+<li><strong>Methylnaltrexone:</strong> A quaternary ammonium opioid antagonist carrying a fixed positive charge. It cannot diffuse across endothelial membranes in the first place, so P-gp inhibition does not grant it brain entry.</li>
+<li><strong>Common mistake:</strong> Quinidine does not loosen BBB tight junctions, and methylnaltrexone is not excluded because it lacks affinity for central opioid receptors.</li>
+</ul>
+<p><em>→ Clinical relevance:</em> Co-administering a P-gp inhibitor (quinidine) with loperamide can trigger central opioid effects, whereas methylnaltrexone remains peripheral.</p>
+<div class="quiz" data-quiz="p2-q1">
+<div class="quiz-label">
+<span>Self-Check Quiz · Question 1</span>
+<span class="reviewed">✓ Reviewed</span>
+</div>
+<div class="quiz-stem">Loperamide and methylnaltrexone act on gut opioid receptors without CNS effects at ordinary doses. In a patient taking quinidine, a P-gp inhibitor, loperamide produces CNS effects, whereas methylnaltrexone would not be expected to. Which of the following explain how these two drugs differ in their vulnerability to P-gp inhibition?</div>
+<div class="quiz-hint">Select all correct statements (2 of 5 are correct)</div>
+<ul class="quiz-options">
+<li data-correct="true">
+<label>
+<input type="checkbox" />
+<span>Loperamide slips in by simple diffusion and is held out only by P-gp efflux, so blocking P-gp lets it into the brain</span>
+</label>
+</li>
+<li data-correct="false">
+<label>
+<input type="checkbox" />
+<span>Methylnaltrexone is a much stronger P-gp substrate than loperamide, so quinidine cannot overcome its efflux</span>
+</label>
+</li>
+<li data-correct="false">
+<label>
+<input type="checkbox" />
+<span>Quinidine loosens the tight junctions between brain capillary cells, so drugs in the blood can pass between them</span>
+</label>
+</li>
+<li data-correct="true">
+<label>
+<input type="checkbox" />
+<span>Methylnaltrexone is permanently charged, which stops it crossing the membrane by simple diffusion, and blocking P-gp does not let it into the brain</span>
+</label>
+</li>
+<li data-correct="false">
+<label>
+<input type="checkbox" />
+<span>Loperamide enters the brain on a nutrient carrier that quinidine switches on, whereas methylnaltrexone does not fit that carrier</span>
+</label>
+</li>
+</ul>
+<div class="quiz-actions">
+<button class="btn btn-check" type="button">Check answers</button>
+<button class="btn ghost btn-reset" type="button" hidden>Try again</button>
+</div>
+<div class="quiz-result" role="status" hidden></div>
+<div class="quiz-explanation" hidden>
+<span class="eyebrow">Why</span>
+<p>There are two different ways to keep an opioid drug out of the brain. <strong>P-glycoprotein (P-gp)</strong> is an ABC <strong>ATPase</strong>: its two ATP-binding cassettes split ATP, and it uses that energy directly to push fat-soluble drugs <strong>out</strong> of the cell, even against their concentration gradient (primary active efflux). It sits on the blood-facing side of the cells lining brain capillaries and returns drugs to the blood (never into the brain). <strong>Loperamide</strong> is fat-soluble and slips into these cells by simple diffusion, so P-gp returns it to the blood as fast as it enters and it is held out of the brain only by ATP-powered <strong>active efflux</strong>; quinidine, by blocking P-gp, lets it into the brain. <strong>Methylnaltrexone</strong> has a permanent positive charge (R₄N⁺) that keeps it from crossing the fatty membrane by simple diffusion. This <strong>charge exclusion</strong> does not depend on P-gp, so blocking P-gp does not let it into the brain. <strong>Why the other options are wrong:</strong> the stronger-substrate option misattributes methylnaltrexone's restriction to P-gp efflux; the tight-junction option fails because quinidine blocks P-gp (and opening tight junctions would let methylnaltrexone in too); the nutrient-carrier option invents an uptake carrier that quinidine switches on.</p>
+</div>
+</div>
+
+</section>
+
+<section class="topic" id="sec2-2">
+<div class="head">
+<h3 id="s-2-2">2.2 Secondary Active Coupling: Na⁺/K⁺ Pump &amp; NCX</h3>
+</div>
+<p>In cardiac muscle, the Na⁺/K⁺-ATPase indirectly controls intracellular Ca²⁺ because the Na⁺/Ca²⁺ exchanger (NCX) relies on the inward Na⁺ gradient to clear Ca²⁺.</p>
+<ul class="bullets">
+<li><strong>Primary pump (Na⁺/K⁺-ATPase):</strong> Burns ATP to pump Na⁺ out and K⁺ in, keeping intracellular Na⁺ low.</li>
+<li><strong>Secondary antiporter (NCX):</strong> Lets Na⁺ flow downhill into the cell to push Ca²⁺ uphill out of the cell.</li>
+<li><strong>Digoxin mechanism:</strong> At therapeutic levels, <strong>digoxin</strong> partially inhibits cardiac Na⁺/K⁺-ATPase, so intracellular Na⁺ rises and weakens the inward Na⁺ gradient. NCX then clears Ca²⁺ more slowly, leaving more Ca²⁺ for sarcoplasmic reticulum (SR) storage via SERCA2a and a stronger beat.</li>
+<li><strong>Pathway:</strong> <code>Digoxin → partial Na⁺/K⁺-ATPase block → ↑ intracellular Na⁺ → ↓ inward Na⁺ gradient → ↓ NCX Ca²⁺ extrusion → ↑ SR Ca²⁺ → stronger heartbeat</code>.</li>
+<li><strong>Common mistake:</strong> Digoxin does not bind NCX directly, does not open Caᵥ channels, and does not compete with Ca²⁺ at SERCA2a.</li>
+</ul>
+<p><em>→ Clinical relevance:</em> This two-step Na⁺-to-Ca²⁺ coupling explains how inhibiting a Na⁺/K⁺ pump increases cardiac contractility in heart failure.</p>
+<div class="quiz" data-quiz="p2-q2">
+<div class="quiz-label">
+<span>Self-Check Quiz · Question 2</span>
+<span class="reviewed">✓ Reviewed</span>
+</div>
+<div class="quiz-stem">At treatment levels, digoxin blocks only part of the Na⁺/K⁺ pumps in heart muscle. Ca²⁺ inside the cell rises, and the heartbeat gets stronger. Which of the following steps link this partial block to the rise in Ca²⁺ and a stronger contraction?</div>
+<div class="quiz-hint">Select all correct statements (3 of 5 are correct)</div>
+<ul class="quiz-options">
+<li data-correct="false">
+<label>
+<input type="checkbox" />
+<span>Digoxin blocks NCX directly, which stops the carrier from moving Ca²⁺ out of the heart muscle cell</span>
+</label>
+</li>
+<li data-correct="true">
+<label>
+<input type="checkbox" />
+<span>Na⁺ inside the cell rises by a few mM, which weakens the inward Na⁺ gradient that drives NCX, a secondary active antiporter</span>
+</label>
+</li>
+<li data-correct="true">
+<label>
+<input type="checkbox" />
+<span>NCX clears Ca²⁺ more slowly, so Ca²⁺ inside rises and SERCA2a loads more Ca²⁺ into the sarcoplasmic reticulum</span>
+</label>
+</li>
+<li data-correct="false">
+<label>
+<input type="checkbox" />
+<span>Digoxin opens voltage-gated Caᵥ channels in the cell membrane, so extra Ca²⁺ enters on each beat</span>
+</label>
+</li>
+<li data-correct="true">
+<label>
+<input type="checkbox" />
+<span>The fuller store releases more Ca²⁺ through RyR2 on later beats, which increases the force of contraction</span>
+</label>
+</li>
+</ul>
+<div class="quiz-actions">
+<button class="btn btn-check" type="button">Check answers</button>
+<button class="btn ghost btn-reset" type="button" hidden>Try again</button>
+</div>
+<div class="quiz-result" role="status" hidden></div>
+<div class="quiz-explanation" hidden>
+<span class="eyebrow">Why</span>
+<p><strong>Energy link:</strong> digoxin hits the <strong>primary active pump</strong> (the Na⁺/K⁺ pump), and the effect reaches Ca²⁺ through NCX, a <strong>secondary active antiporter</strong> that lets Na⁺ in to push Ca²⁺ out. Digoxin never binds NCX; it works through a <strong>pump-then-exchanger chain</strong>. Partial pump block raises Na⁺ inside the cell by a few mM, which weakens the inward Na⁺ gradient that drives NCX. NCX then clears Ca²⁺ more slowly, so Ca²⁺ inside rises and <strong>SERCA2a</strong> (the pump that refills the sarcoplasmic reticulum, the muscle cell's Ca²⁺ store) loads <em>more</em> Ca²⁺ into the store. The fuller store releases more Ca²⁺ through <strong>RyR2</strong> (the release channel) on later beats, which is <strong>positive inotropy</strong>, a stronger contraction. <strong>Why the other options are wrong:</strong> the direct-NCX option skips the Na⁺-gradient step; the Caᵥ option invents a direct effect on Ca²⁺ entry.</p>
+</div>
+</div>
+
+</section>
+
+<section class="topic" id="sec2-3">
+<div class="head">
+<h3 id="s-2-3">2.3 Vesicular Secretion &amp; Exocytic Kinetics</h3>
+</div>
+<p>Exocytosis fuses intracellular vesicles with the plasma membrane either to release stored cargo (insulin) or to insert membrane proteins (GLUT4).</p>
+<ul class="bullets">
+<li><strong>Glucose-stimulated insulin release:</strong><br />
+↑ Blood glucose → GLUT uptake → ↑ ATP/ADP → K<sub>ATP</sub> closes → depolarization → Caᵥ opens → ↑ Ca²⁺ → insulin exocytosis.</li>
+<li><strong>Sulfonylureas (anchor: glipizide):</strong> Bind and close β-cell <strong>K<sub>ATP</sub></strong> channels directly, independent of blood glucose → membrane stays depolarized → Caᵥ channels stay open → insulin release continues even during fasting.</li>
+<li><strong>Contrast with incretin drugs:</strong> DPP-4 inhibitors prolong natural GLP-1, whose insulin-releasing boost depends on elevated glucose, unlike sulfonylureas.</li>
+</ul>
+<p><em>→ Clinical relevance:</em> Because glipizide closes K<sub>ATP</sub> regardless of glucose level, skipping a meal can cause hypoglycemia.</p>
+<ul class="bullets">
+<li><strong>GLUT4 exocytosis recap:</strong> Inserting stored GLUT4 vesicles adds identical surface carriers, so <strong>Vₘₐₓ rises</strong> while <strong>Kₘ stays unchanged</strong>. Adding more carriers never lowers Kₘ (affinity per carrier is fixed) and never raises Kₘ.</li>
+</ul>
+<div class="quiz" data-quiz="p2-q3">
+<div class="quiz-label">
+<span>Self-Check Quiz · Question 3</span>
+<span class="reviewed">✓ Reviewed</span>
+</div>
+<div class="quiz-stem">Glipizide (a sulfonylurea) can cause insulin release and low blood sugar after a missed meal, whereas semaglutide and sitagliptin boost insulin release mainly after meals, so hypoglycemia is uncommon. Which of the following mechanisms explain this difference?</div>
+<div class="quiz-hint">Select all correct statements (3 of 5 are correct)</div>
+<ul class="quiz-options">
+<li data-correct="true">
+<label>
+<input type="checkbox" />
+<span>Glipizide binds SUR1 and closes K<sub>ATP</sub> regardless of the glucose level, so depolarization, Ca²⁺ entry, and insulin exocytosis continue even at low glucose</span>
+</label>
+</li>
+<li data-correct="false">
+<label>
+<input type="checkbox" />
+<span>Glipizide acts on Gαs-coupled receptors on β-cells, which keeps secretion going at low glucose</span>
+</label>
+</li>
+<li data-correct="false">
+<label>
+<input type="checkbox" />
+<span>Semaglutide closes K<sub>ATP</sub> channels through SUR1, adding a second trigger alongside glucose metabolism</span>
+</label>
+</li>
+<li data-correct="true">
+<label>
+<input type="checkbox" />
+<span>GLP-1 agonists act on Gαs-coupled receptors and amplify a Ca²⁺ signal that glucose itself must start</span>
+</label>
+</li>
+<li data-correct="true">
+<label>
+<input type="checkbox" />
+<span>Sitagliptin blocks DPP-4, the enzyme that breaks down natural GLP-1 and GIP, so these hormones amplify the glucose signal for longer</span>
+</label>
+</li>
+</ul>
+<div class="quiz-actions">
+<button class="btn btn-check" type="button">Check answers</button>
+<button class="btn ghost btn-reset" type="button" hidden>Try again</button>
+</div>
+<div class="quiz-result" role="status" hidden></div>
+<div class="quiz-explanation" hidden>
+<span class="eyebrow">Why</span>
+<p><strong>Vesicle link:</strong> insulin leaves the β-cell by Ca²⁺-triggered <strong>exocytosis</strong> of insulin granules (the release arm); the drugs differ in how they control that Ca²⁺ trigger. In a β-cell, glucose metabolism raises the <strong>ATP/ADP ratio</strong>, which closes <strong>K<sub>ATP</sub> channels</strong>; less K⁺ leaks out, the cell depolarizes, <strong>Caᵥ channels</strong> open, and Ca²⁺ entry triggers exocytosis of insulin granules. <strong>Sulfonylureas</strong> (glipizide) bind <strong>SUR1</strong> and close K<sub>ATP</sub> <strong>regardless of the glucose level</strong>, so they skip the glucose-sensing step and release insulin even when glucose is low. <strong>Incretin-based drugs amplify</strong> the signal that glucose has already started: <strong>GLP-1 agonists</strong> (semaglutide) act on <strong>Gαs-coupled receptors</strong> to amplify a Ca²⁺ signal that glucose itself must start, and <strong>DPP-4 inhibitors</strong> (sitagliptin) block the enzyme that breaks down natural GLP-1 and GIP. Insulin therefore rises mainly when glucose is high. <strong>Why the other options are wrong:</strong> the Gαs-for-glipizide option and the SUR1-for-semaglutide option swap the two drugs' mechanisms: glipizide acts through SUR1, semaglutide through Gαs-coupled GLP-1 receptors.</p>
+</div>
+</div>
+
+<div class="quiz" data-quiz="p2-q4">
+<div class="quiz-label">
+<span>Self-Check Quiz · Question 4</span>
+<span class="reviewed">✓ Reviewed</span>
+</div>
+<div class="quiz-stem">After a meal, insulin raises glucose uptake into muscle and fat several-fold within minutes, and the rise is just as large when glucose is high enough to saturate the carriers. Which of the following explain the insulin effect?</div>
+<div class="quiz-hint">Select all correct statements (2 of 5 are correct)</div>
+<ul class="quiz-options">
+<li data-correct="true">
+<label>
+<input type="checkbox" />
+<span>Insulin's kinase signaling releases the brake on GLUT4 storage vesicles, which then fuse with the plasma membrane</span>
+</label>
+</li>
+<li data-correct="false">
+<label>
+<input type="checkbox" />
+<span>Insulin binds GLUT4 directly and raises its affinity for glucose, so each carrier binds glucose more tightly</span>
+</label>
+</li>
+<li data-correct="true">
+<label>
+<input type="checkbox" />
+<span>More carriers in the surface raise the maximum uptake rate (Vₘₐₓ), while each carrier's affinity (Kₘ) is unchanged</span>
+</label>
+</li>
+<li data-correct="false">
+<label>
+<input type="checkbox" />
+<span>Insulin switches on the GLUT4 gene, so the cell makes new carriers that then reach the surface by exocytosis</span>
+</label>
+</li>
+<li data-correct="false">
+<label>
+<input type="checkbox" />
+<span>Insulin converts GLUT4 into a secondary active carrier that uses the Na⁺ gradient to pull glucose in uphill</span>
+</label>
+</li>
+</ul>
+<div class="quiz-actions">
+<button class="btn btn-check" type="button">Check answers</button>
+<button class="btn ghost btn-reset" type="button" hidden>Try again</button>
+</div>
+<div class="quiz-result" role="status" hidden></div>
+<div class="quiz-explanation" hidden>
+<span class="eyebrow">Why</span>
+<p><strong>Vesicle link:</strong> this is the <strong>protein-insertion</strong> arm of regulated <strong>exocytosis</strong>: insulin adds stored GLUT4 to the surface. Insulin binds its receptor (a receptor tyrosine kinase) on muscle and fat, and kinase signaling releases the brake on <strong>GLUT4 storage vesicles</strong>, which fuse with the plasma membrane by <strong>regulated exocytosis</strong>. More carriers in the surface raise the <strong>maximum uptake rate (Vₘₐₓ)</strong>, but each carrier is unchanged, so its <strong>affinity (Kₘ)</strong>, the glucose concentration that gives half-maximal uptake, stays the same. Glucose still enters through each GLUT4 by <strong>facilitated diffusion</strong>, down its gradient. <strong>Why the other options are wrong:</strong> the affinity option cannot explain a larger rise at saturating glucose, where tighter binding adds nothing, and insulin does not raise GLUT4 affinity; the gene option is too slow (making new protein takes hours, not minutes); the Na⁺-gradient option describes SGLT, not GLUT4.</p>
+</div>
+</div>
+
+</section>
+
+<section class="topic" id="sec2-4">
+<div class="head">
+<h3 id="s-2-4">2.4 Osmolarity, Tonicity, &amp; Cell Volume</h3>
+</div>
+<p>Osmolarity counts every dissolved particle, whereas tonicity counts only effective osmoles that stay outside the cell and maintain an osmotic pull on water.</p>
+<ul class="bullets">
+<li><strong>Effective vs. ineffective osmoles:</strong>
+<ul class="bullets">
+<li><strong>Effective osmole (NaCl):</strong> Na⁺ leaks in slowly, but the Na⁺/K⁺ pump continually removes it, so Na⁺ behaves as a non-permeant extracellular solute. Adding NaCl pulls water out of cells, and cells <strong>shrink and stay shrunken</strong>.</li>
+<li><strong>Ineffective osmole (urea):</strong> Urea diffuses across cell membranes until intracellular and extracellular concentrations match. It raises blood osmolarity without keeping a lasting osmotic gradient, so cells do <strong>not</strong> stay shrunken.</li>
+</ul>
+</li>
+<li><strong>Water movement:</strong> Water crosses membranes passively by osmosis (accelerated by aquaporins); cells have no ATP-driven water pump, and electrical charge itself does not pull water.</li>
+<li><strong>Hypotonic fluids (0.45% NaCl):</strong> Infusing a hypotonic solution lowers extracellular tonicity relative to intracellular fluid → water moves osmotically <strong>into</strong> cells → cell swelling.</li>
+</ul>
+<p><em>→ Clinical relevance:</em> Infusing hypotonic 0.45% NaCl after a head injury pulls water into brain cells. Swelling inside a rigid skull raises intracranial pressure and worsens neurological status.</p>
+<div class="quiz" data-quiz="p2-q5">
+<div class="quiz-label">
+<span>Self-Check Quiz · Question 5</span>
+<span class="reviewed">✓ Reviewed</span>
+</div>
+<div class="quiz-stem">Blood osmolarity rises by the same amount whether the cause is more urea or more NaCl, yet only the NaCl rise causes lasting shrinkage of cells. Which of the following explain this difference?</div>
+<div class="quiz-hint">Select all correct statements (3 of 5 are correct)</div>
+<ul class="quiz-options">
+<li data-correct="true">
+<label>
+<input type="checkbox" />
+<span>Urea crosses cell membranes until both sides match, so it raises osmolarity but not tonicity</span>
+</label>
+</li>
+<li data-correct="false">
+<label>
+<input type="checkbox" />
+<span>Urea is pumped back out of cells by an ATP-driven transporter as fast as it enters, so it cannot pull water</span>
+</label>
+</li>
+<li data-correct="true">
+<label>
+<input type="checkbox" />
+<span>Na⁺ does leak into cells, but the Na⁺/K⁺ pump removes it as fast as it enters, so NaCl acts as a solute that cannot cross</span>
+</label>
+</li>
+<li data-correct="false">
+<label>
+<input type="checkbox" />
+<span>Na⁺ and Cl⁻ bind water molecules tightly, so NaCl drags water out of cells, whereas urea does not</span>
+</label>
+</li>
+<li data-correct="true">
+<label>
+<input type="checkbox" />
+<span>Osmolarity counts all dissolved particles, whereas tonicity counts only the particles that cannot cross the membrane</span>
+</label>
+</li>
+</ul>
+<div class="quiz-actions">
+<button class="btn btn-check" type="button">Check answers</button>
+<button class="btn ghost btn-reset" type="button" hidden>Try again</button>
+</div>
+<div class="quiz-result" role="status" hidden></div>
+<div class="quiz-explanation" hidden>
+<span class="eyebrow">Why</span>
+<p><strong>Osmolarity</strong> is the total concentration of all dissolved particles, whether or not they can cross the membrane. <strong>Tonicity</strong> is the concentration of particles that <strong>cannot cross</strong> a particular membrane, and only these keep a lasting pull on water. <strong>Urea</strong> crosses cell membranes until both sides match, so it adds to osmolarity but <strong>not to tonicity</strong> and keeps no lasting pull on water. <strong>NaCl</strong> cannot freely cross, so it keeps a lasting gradient that draws water out of cells and shrinks them. Na⁺ does leak into cells, but the <strong>Na⁺/K⁺ pump</strong> removes it as fast as it enters (pump-leak balance, 1.2.1), so NaCl behaves as a solute that cannot cross. <strong>Why the other options are wrong:</strong> the urea-pump option fails because urea crosses by diffusion and no such pump exists (if urea were pumped out, it would stay outside the way Na⁺ does and shrink cells); the water-binding option names the wrong property, and so would molecule size: each dissolved particle pulls on water equally regardless of its size, and what matters for cell volume is whether the particle can cross the membrane.</p>
+</div>
+</div>
+
+<div class="quiz" data-quiz="p2-q6">
+<div class="quiz-label">
+<span>Self-Check Quiz · Question 6</span>
+<span class="reviewed">✓ Reviewed</span>
+</div>
+<div class="quiz-stem">A patient is given three intravenous fluids in turn: hypertonic saline, isotonic saline (0.9% NaCl), and hypotonic saline (0.45% NaCl). Which of the following correctly predict the effects on cell volume and ECF volume?</div>
+<div class="quiz-hint">Select all correct statements (3 of 5 are correct)</div>
+<ul class="quiz-options">
+<li data-correct="false">
+<label>
+<input type="checkbox" />
+<span>Hypertonic saline dilutes the ECF, so water enters cells and they swell</span>
+</label>
+</li>
+<li data-correct="true">
+<label>
+<input type="checkbox" />
+<span>Hypertonic saline adds NaCl that cannot cross, so water leaves cells, they shrink, and ECF volume rises</span>
+</label>
+</li>
+<li data-correct="true">
+<label>
+<input type="checkbox" />
+<span>Isotonic saline matches plasma tonicity, so cell volume is unchanged and the ECF expands alone</span>
+</label>
+</li>
+<li data-correct="false">
+<label>
+<input type="checkbox" />
+<span>Hypotonic saline expands the ECF only, leaving cell volume unchanged</span>
+</label>
+</li>
+<li data-correct="true">
+<label>
+<input type="checkbox" />
+<span>Hypotonic saline lowers tonicity outside cells, so water enters cells and they swell</span>
+</label>
+</li>
+</ul>
+<div class="quiz-actions">
+<button class="btn btn-check" type="button">Check answers</button>
+<button class="btn ghost btn-reset" type="button" hidden>Try again</button>
+</div>
+<div class="quiz-result" role="status" hidden></div>
+<div class="quiz-explanation" hidden>
+<span class="eyebrow">Why</span>
+<p>Water movement depends on whether the added solute can cross cell membranes. <strong>Hypertonic saline</strong> adds NaCl that cannot cross, so water leaves cells, <strong>cells shrink</strong>, and ECF volume rises. <strong>Isotonic saline</strong> matches plasma tonicity, so there is no net water shift: <strong>cell volume is unchanged and the ECF expands alone</strong>. <strong>Hypotonic saline</strong> (such as 0.45% NaCl) lowers tonicity outside cells, so water enters cells and they <strong>swell</strong> while ECF volume also rises; in a patient with a head injury, swelling of brain cells inside a fixed skull causes brain swelling (cerebral edema) and worsens neurological status. <strong>Why the other options are wrong:</strong> the option in which hypertonic saline swells cells reverses the direction of water movement, since added NaCl that cannot cross pulls water out of cells; the option leaving cells unchanged after hypotonic saline treats it as isotonic, although lower tonicity outside draws water into cells.</p>
+</div>
+</div>
+
+</section>
+
+<div class="tab-footer-nav">
+<button class="btn btn-ui prev-tab-btn" type="button" data-prev-tab="tab-1-passivetransport">← Previous: Section 1 · Passive Transport</button>
+<button class="btn btn-ui next-tab-btn" type="button" data-next-tab="tab-3-receptors">Next: Section 3 · Receptors →</button>
+</div>
+</div>
+
+<!-- TAB 3: 3. Receptors -->
+<div class="tab-panel" id="tab-3-receptors" role="tabpanel" aria-labelledby="btn-tab-3-receptors">
+<div class="unit-eyebrow">Section 3 · Receptors</div>
+<div class="lede">
+<h1>3. Receptors</h1>
+</div>
+
+<blockquote class="board">
+<span class="label">Big picture</span>
+<ul class="bullets">
+<li>Receptors span milliseconds (ionotropic), seconds to minutes (GPCRs, catalytic guanylyl cyclases, sGC), and hours to days (nuclear receptors).</li>
+<li>Mapping each drug to its exact step in a cascade lets you predict combination therapy (sacubitril + valsartan), blocker tests (acetylcholine (ACh) vs. nitroglycerin), and drug interactions (SSRIs + MDMA).</li>
+</ul>
+</blockquote>
+
+<section class="topic" id="sec3-1">
+<div class="head">
+<h3 id="s-3-1">3.1 Ionotropic Receptors: NMDA Coincidence Detection</h3>
+</div>
+<p>The NMDA receptor is an ionotropic glutamate (Glu) channel that opens only when neurotransmitter binding and strong postsynaptic depolarization happen together.</p>
+<ul class="bullets">
+<li><strong>Two requirements to pass current:</strong>
+<ol class="bullets">
+<li><strong>Co-agonists bound:</strong> Both extracellular <strong>Glu</strong> and <strong>glycine</strong> must bind the receptor.</li>
+<li><strong>Voltage-dependent Mg²⁺ block relieved:</strong> Near resting potential, extracellular <strong>Mg²⁺</strong> sits inside and plugs the pore even when Glu and glycine are bound.</li>
+</ol>
+</li>
+<li><strong>Sequence during transmission:</strong> A single weak Glu release opens <strong>AMPA</strong> receptors slightly (small depolarization, Mg²⁺ stays plugged, NMDA passes almost no current). Strong, repeated input produces enough AMPA-driven depolarization to <strong>expel Mg²⁺</strong> from the NMDA pore, letting <strong>Ca²⁺</strong> (and Na⁺) enter.</li>
+<li><strong>Common mistake:</strong> Depolarization does not remove an inhibitory glycine block and does not open Caᵥ channels to gate NMDA; it electrostatically expels Mg²⁺ from the pore.</li>
+</ul>
+<div class="quiz" data-quiz="p3-q1">
+<div class="quiz-label">
+<span>Self-Check Quiz · Question 1</span>
+<span class="reviewed">✓ Reviewed</span>
+</div>
+<div class="quiz-stem">After a single Glu release, AMPA receptors open and depolarize the postsynaptic neuron slightly, yet NMDA receptors on the same neuron pass almost no current. When the same Glu release arrives repeatedly during strong excitatory input, the NMDA receptors pass a large inward current that includes Ca²⁺. Which mechanisms explain the difference in NMDA receptor current?</div>
+<div class="quiz-hint">Select all correct statements (3 of 5 are correct)</div>
+<ul class="quiz-options">
+<li data-correct="true">
+<label>
+<input type="checkbox" />
+<span>With only the small depolarization from a single AMPA response, Mg²⁺ stays in the NMDA receptor pore even when Glu and glycine are both bound</span>
+</label>
+</li>
+<li data-correct="false">
+<label>
+<input type="checkbox" />
+<span>Depolarization activates a Gαq pathway whose PKC phosphorylates the NMDA receptor and opens it</span>
+</label>
+</li>
+<li data-correct="true">
+<label>
+<input type="checkbox" />
+<span>Repeated input sums AMPA receptor depolarization until it pushes Mg²⁺ out of the pore, so Glu binding and strong depolarization must coincide</span>
+</label>
+</li>
+<li data-correct="false">
+<label>
+<input type="checkbox" />
+<span>Mg²⁺ must bind as a co-agonist before Glu can open the NMDA receptor</span>
+</label>
+</li>
+<li data-correct="true">
+<label>
+<input type="checkbox" />
+<span>Once Mg²⁺ leaves the pore, Ca²⁺ and Na⁺ flow in through the open channel, which is why the current includes Ca²⁺</span>
+</label>
+</li>
+</ul>
+<div class="quiz-actions">
+<button class="btn btn-check" type="button">Check answers</button>
+<button class="btn ghost btn-reset" type="button" hidden>Try again</button>
+</div>
+<div class="quiz-result" role="status" hidden></div>
+<div class="quiz-explanation" hidden>
+<span class="eyebrow">Why</span>
+<p>The NMDA receptor is a <strong>coincidence detector</strong>: it opens only when <strong>ligand binding and strong depolarization happen together</strong>. Glu and <strong>glycine</strong> (the two <strong>co-agonists</strong>) bind in both conditions, so binding alone cannot explain the difference. A single Glu release opens AMPA receptors and depolarizes the neuron only slightly; at that potential <strong>Mg²⁺ stays in the pore</strong>, so almost no current flows. During strong, repeated input, the AMPA depolarizations <strong>sum</strong> until the membrane is depolarized enough to push the Mg²⁺ out. Only then do Ca²⁺ and Na⁺ enter, and the Ca²⁺ also acts as a signal inside the cell. <strong>Why the other options are wrong:</strong> the Gαq option invents a second-messenger step, when voltage removes the Mg²⁺ plug directly; the option making Mg²⁺ a co-agonist confuses the blocking ion with glycine, the second agonist the receptor needs.</p>
+</div>
+</div>
+
+</section>
+
+<section class="topic" id="sec3-2">
+<div class="head">
+<h3 id="s-3-2">3.2 Metabotropic GPCRs &amp; the G-Protein Cycle</h3>
+</div>
+<p>Heterotrimeric G proteins act as timed molecular switches: GTP turns Gα on, and Gα's own GTPase enzyme turns it back off.</p>
+<ul class="bullets">
+<li><strong>Normal Gαs cycle:</strong>
+<ol class="bullets">
+<li><strong>Off state:</strong> Gα-GDP sits bound to Gβγ.</li>
+<li><strong>Activation:</strong> Agonist-bound GPCR swaps GDP for GTP on Gαs → Gαs-GTP separates from Gβγ and stimulates <strong>adenylyl cyclase</strong> → ↑ cAMP.</li>
+<li><strong>Switch-off:</strong> Intrinsic <strong>GTPase activity</strong> of Gαs hydrolyzes GTP back to GDP → Gαs-GDP re-associates with Gβγ → signaling stops.</li>
+</ol>
+</li>
+<li><strong>Cholera toxin:</strong> Chemically modifies Gαs to <strong>disable its GTPase activity</strong>, locking Gαs in the active GTP-bound state. Adenylyl cyclase then runs nonstop without hormone input, driving sustained intestinal cAMP elevation and massive watery diarrhea.</li>
+<li><strong>Pathway:</strong> <code>Cholera toxin → disables Gαs GTPase → Gαs-GTP locked ON → continuous adenylyl cyclase → ↑↑ cAMP → watery diarrhea</code>.</li>
+<li><strong>Common mistake:</strong> Cholera toxin does not trap Gαs in the GDP state, does not make Gαs inhibit phosphodiesterase (PDE), and does not signal through an intact trimer.</li>
+</ul>
+<div class="quiz" data-quiz="p3-q2">
+<div class="quiz-label">
+<span>Self-Check Quiz · Question 2</span>
+<span class="reviewed">✓ Reviewed</span>
+</div>
+<div class="quiz-stem">Cholera toxin chemically modifies Gαs in intestinal epithelial cells. cAMP then keeps rising for as long as the modification persists, even with no hormone stimulating the cells' receptors, and massive watery diarrhea follows. Which mechanisms explain how modifying Gαs keeps cAMP rising?</div>
+<div class="quiz-hint">Select all correct statements (3 of 5 are correct)</div>
+<ul class="quiz-options">
+<li data-correct="true">
+<label>
+<input type="checkbox" />
+<span>Once Gαs has bound GTP, it stays active without further receptor stimulation until that GTP is broken down</span>
+</label>
+</li>
+<li data-correct="false">
+<label>
+<input type="checkbox" />
+<span>The toxin locks Gαs in its GDP-bound form, which is the form that stimulates adenylyl cyclase</span>
+</label>
+</li>
+<li data-correct="true">
+<label>
+<input type="checkbox" />
+<span>The toxin largely disables the GTPase of Gαs, so Gαs-GTP cannot switch itself off and keeps stimulating adenylyl cyclase</span>
+</label>
+</li>
+<li data-correct="false">
+<label>
+<input type="checkbox" />
+<span>Modified Gαs inhibits phosphodiesterase, so the cAMP already made is not broken down</span>
+</label>
+</li>
+<li data-correct="true">
+<label>
+<input type="checkbox" />
+<span>The toxin leaves GTP binding intact, so modified Gαs can still release GDP, bind GTP, and switch on</span>
+</label>
+</li>
+</ul>
+<div class="quiz-actions">
+<button class="btn btn-check" type="button">Check answers</button>
+<button class="btn ghost btn-reset" type="button" hidden>Try again</button>
+</div>
+<div class="quiz-result" role="status" hidden></div>
+<div class="quiz-explanation" hidden>
+<span class="eyebrow">Why</span>
+<p>A G protein is a <strong>timer</strong>: Gα turns on when it binds GTP and turns <strong>itself off</strong> by breaking down that GTP. Normally an agonist-bound GPCR makes Gαs release GDP and bind GTP; Gαs-GTP separates from βγ and stimulates adenylyl cyclase until its own <strong>GTPase</strong> activity converts the GTP to GDP. Cholera toxin changes only one of these steps. It <strong>leaves GTP binding intact</strong>, so modified Gαs can still switch on. It <strong>blocks GTP breakdown</strong>, so Gαs-GTP cannot switch itself off and keeps stimulating adenylyl cyclase. cAMP keeps rising, PKA keeps CFTR open, and fluid pours into the gut. <strong>Why the other options are wrong:</strong> the option calling the GDP-bound form active reverses the switch; the phosphodiesterase option confuses synthesis with breakdown, since Gαs raises cAMP by stimulating adenylyl cyclase and does not act on phosphodiesterase, the enzyme that breaks cAMP down.</p>
+</div>
+</div>
+
+</section>
+
+<section class="topic" id="sec3-3">
+<div class="head">
+<h3 id="s-3-3">3.3 Catalytic Receptors &amp; Neprilysin Inhibition</h3>
+</div>
+<p>Natriuretic peptides activate membrane-bound guanylyl cyclase <strong>GC-A</strong> to raise cGMP, and the protease <strong>neprilysin</strong> breaks down both natriuretic peptides and angiotensin II.</p>
+<ul class="bullets">
+<li><strong>Neprilysin substrates:</strong> Neprilysin degrades beneficial <strong>ANP and BNP</strong> (natriuresis and vasodilation via GC-A → cGMP). It also degrades <strong>angiotensin II</strong>, which drives vasoconstriction and Na⁺ retention via <strong>AT₁</strong> receptors.</li>
+<li><strong>Why sacubitril requires valsartan:</strong> Blocking neprilysin with <strong>sacubitril</strong> alone raises ANP and BNP, but it also lets <strong>angiotensin II accumulate</strong> and stimulate AT₁ receptors. Pairing sacubitril with <strong>valsartan</strong> (an AT₁ receptor blocker) preserves the GC-A/cGMP benefit while blocking excess angiotensin II at AT₁.</li>
+<li><strong>Pathway:</strong> <code>Sacubitril → inhibits neprilysin → ↑ ANP/BNP (→ GC-A → ↑ cGMP) AND ↑ angiotensin II (blocked at AT₁ by valsartan)</code>.</li>
+<li><strong>Common mistake:</strong> Neprilysin does not convert angiotensin I to angiotensin II (that is ACE) and does not degrade renin.</li>
+</ul>
+<p><em>→ Clinical relevance:</em> In heart failure with reduced ejection fraction (HFrEF), sacubitril is always combined with valsartan so accumulated angiotensin II cannot counteract natriuretic peptide signaling.</p>
+<div class="quiz" data-quiz="p3-q3">
+<div class="quiz-label">
+<span>Self-Check Quiz · Question 3</span>
+<span class="reviewed">✓ Reviewed</span>
+</div>
+<div class="quiz-stem">In heart failure with reduced ejection fraction (HFrEF), stretched cardiac chambers release ANP and BNP. The patient is started on sacubitril/valsartan. Which mechanisms explain how the combination lowers blood volume and blood pressure?</div>
+<div class="quiz-hint">Select all correct statements (3 of 5 are correct)</div>
+<ul class="quiz-options">
+<li data-correct="true">
+<label>
+<input type="checkbox" />
+<span>Sacubitril inhibits neprilysin, so more ANP and BNP remain to activate GC-A</span>
+</label>
+</li>
+<li data-correct="false">
+<label>
+<input type="checkbox" />
+<span>BNP binds a Gαs-coupled receptor, and the resulting cAMP produces natriuresis</span>
+</label>
+</li>
+<li data-correct="true">
+<label>
+<input type="checkbox" />
+<span>GC-A activation raises cGMP, which relaxes blood vessels and reduces collecting-duct Na⁺ and water reabsorption</span>
+</label>
+</li>
+<li data-correct="false">
+<label>
+<input type="checkbox" />
+<span>Natriuretic peptides raise GFR and urine output by constricting the afferent arteriole and dilating the efferent arteriole</span>
+</label>
+</li>
+<li data-correct="true">
+<label>
+<input type="checkbox" />
+<span>Valsartan blocks AT₁ receptors, opposing the angiotensin II that rises when neprilysin no longer degrades it</span>
+</label>
+</li>
+</ul>
+<div class="quiz-actions">
+<button class="btn btn-check" type="button">Check answers</button>
+<button class="btn ghost btn-reset" type="button" hidden>Try again</button>
+</div>
+<div class="quiz-result" role="status" hidden></div>
+<div class="quiz-explanation" hidden>
+<span class="eyebrow">Why</span>
+<p>Natriuretic peptides <strong>unload an overfilled heart</strong> through <strong>GC-A</strong>, and sacubitril/valsartan strengthens them while blocking a side effect of doing so. <strong>Sacubitril</strong> inhibits <strong>neprilysin</strong>, the enzyme that degrades ANP and BNP, so more peptide activates GC-A. GC-A raises <strong>cGMP</strong>, and PKG relaxes vascular smooth muscle. The peptides also dilate the afferent arteriole to raise GFR, reduce renin release, and reduce Na⁺ and water reabsorption in the collecting duct. Neprilysin also degrades angiotensin II, so blocking it alone would let angiotensin II rise; <strong>valsartan</strong> blocks the <strong>AT₁</strong> receptor and opposes that rise. <strong>Why the other options are wrong:</strong> the Gαs option gives BNP a GPCR, when its receptor is the guanylyl cyclase GC-A and its messenger is cGMP; the arteriole option reverses the tone at both ends, since constricting the afferent arteriole and dilating the efferent one would lower GFR; natriuretic peptides dilate the afferent arteriole and constrict the efferent one to raise it.</p>
+</div>
+</div>
+
+</section>
+
+<section class="topic" id="sec3-4">
+<div class="head">
+<h3 id="s-3-4">3.4 Nuclear Receptors &amp; Genomic Time Course</h3>
+</div>
+<p>Glucocorticoid receptors (GR) are intracellular transcription factors, so glucocorticoid drugs show a slow onset and a prolonged effect that outlasts plasma drug clearance.</p>
+<ul class="bullets">
+<li><strong>Mechanism:</strong> Lipophilic glucocorticoids (anchor: <strong>prednisone</strong>) cross the cell membrane and bind existing cytosolic <strong>GR</strong>. The complex enters the nucleus, alters gene transcription, and changes synthesis of inflammatory proteins.</li>
+<li><strong>Time course:</strong>
+<ul class="bullets">
+<li><strong>Delayed onset (hours):</strong> Transcription and new protein synthesis take hours to change cellular protein levels.</li>
+<li><strong>Persistent effect:</strong> Newly synthesized proteins keep acting after plasma glucocorticoid concentrations drop.</li>
+</ul>
+</li>
+<li><strong>Common mistake:</strong> The receptor already exists before the drug arrives, binding is reversible (not irreversible), and GR is not a surface GPCR.</li>
+</ul>
+<p><em>→ Clinical relevance:</em> Oral prednisone takes hours to begin easing an asthma flare, and its anti-inflammatory effect persists after drug levels decline.</p>
+<div class="quiz" data-quiz="p3-q4">
+<div class="quiz-label">
+<span>Self-Check Quiz · Question 4</span>
+<span class="reviewed">✓ Reviewed</span>
+</div>
+<div class="quiz-stem">A patient with an asthma flare is given oral prednisone, a glucocorticoid. Airway inflammation does not begin to ease for several hours, and the benefit persists after plasma drug levels have fallen. Which mechanisms explain this time course?</div>
+<div class="quiz-hint">Select all correct statements (3 of 5 are correct)</div>
+<ul class="quiz-options">
+<li data-correct="true">
+<label>
+<input type="checkbox" />
+<span>Ligand-bound GR acts in the nucleus as a transcription factor, so the effect depends on changing gene expression</span>
+</label>
+</li>
+<li data-correct="false">
+<label>
+<input type="checkbox" />
+<span>GR is a GPCR on the cell surface, and the delay reflects slow activation of its G protein</span>
+</label>
+</li>
+<li data-correct="true">
+<label>
+<input type="checkbox" />
+<span>Onset is slow because target genes must be transcribed and new protein made before the effect appears</span>
+</label>
+</li>
+<li data-correct="false">
+<label>
+<input type="checkbox" />
+<span>GR must first be synthesized in response to the drug, so hours pass before any receptor is available</span>
+</label>
+</li>
+<li data-correct="true">
+<label>
+<input type="checkbox" />
+<span>The effect outlasts plasma drug levels because the newly made proteins persist after the drug clears</span>
+</label>
+</li>
+</ul>
+<div class="quiz-actions">
+<button class="btn btn-check" type="button">Check answers</button>
+<button class="btn ghost btn-reset" type="button" hidden>Try again</button>
+</div>
+<div class="quiz-result" role="status" hidden></div>
+<div class="quiz-explanation" hidden>
+<span class="eyebrow">Why</span>
+<p>GR is a <strong>nuclear receptor</strong>, a ligand-regulated <strong>transcription factor</strong>, so its effects depend on <strong>changing gene expression</strong>. <strong>Slow onset:</strong> a glucocorticoid is fat-soluble, diffuses across the plasma membrane, and binds inactive GR already waiting in the cytoplasm; GR then moves into the nucleus, dimerizes, and binds DNA near target genes. The delay comes after this step, because target genes must be transcribed and the mRNA translated into new protein, which takes hours. <strong>Long duration:</strong> the newly made proteins keep acting until they are broken down, so the effect outlasts the drug in the blood. <strong>Why the other options are wrong:</strong> the GPCR option places GR on the cell surface, where G-protein signaling would act within seconds to minutes; the option requiring GR to be made first misses that inactive GR is already in the cytoplasm, so the delay comes after binding.</p>
+</div>
+</div>
+
+</section>
+
+<section class="topic" id="sec3-5">
+<div class="head">
+<h3 id="s-3-5">3.5 Soluble Guanylyl Cyclase &amp; Endothelial NO</h3>
+</div>
+<p>Endothelial cells convert acetylcholine (ACh) signals into nitric oxide (NO) gas that diffuses into vascular smooth muscle to activate soluble guanylyl cyclase (sGC).</p>
+<ul class="bullets">
+<li><strong>Full pathway:</strong><br />
+<code>ACh → endothelial M₃ → NOS (blocked by NOS inhibitor) → NO → smooth-muscle sGC (activated directly by nitroglycerin) → ↑ cGMP (degraded by PDE5) → PKG → vasodilation</code>.</li>
+<li><strong>Pinpointing the drug site:</strong>
+<ul class="bullets">
+<li><strong>Nitroglycerin</strong> donates NO directly to smooth-muscle sGC, bypassing the endothelium and NOS.</li>
+<li>Blocking <strong>NOS</strong> abolishes ACh-induced vasodilation while leaving nitroglycerin-induced vasodilation unchanged.</li>
+<li>Blocking <strong>sGC</strong> would abolish dilation to <em>both</em> ACh and nitroglycerin.</li>
+<li>Blocking <strong>PDE5</strong> preserves cGMP rather than blocking dilation.</li>
+</ul>
+</li>
+</ul>
+<p>Read the table from left to right to predict how blocking each enzyme changes coronary responses to ACh and nitroglycerin.</p>
+<div class="table-wrap">
+<table class="se">
+<thead>
+<tr>
+<th>Blocked target</th>
+<th>ACh dilation (healthy endothelium)</th>
+<th>Nitroglycerin dilation</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>NOS</strong></td>
+<td>Abolished</td>
+<td>Unchanged</td>
+<td>Stops endothelial NO synthesis; nitroglycerin still supplies NO</td>
+</tr>
+<tr>
+<td><strong>sGC</strong></td>
+<td>Abolished</td>
+<td>Abolished</td>
+<td>Both pathways require smooth-muscle sGC to make cGMP</td>
+</tr>
+<tr>
+<td><strong>PDE5</strong></td>
+<td>Enhanced</td>
+<td>Enhanced</td>
+<td>Slows cGMP breakdown</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="quiz" data-quiz="p3-q5">
+<div class="quiz-label">
+<span>Self-Check Quiz · Question 5</span>
+<span class="reviewed">✓ Reviewed</span>
+</div>
+<div class="quiz-stem">In a large conduit artery with a healthy endothelium, ACh and nitroglycerin each cause relaxation. Suppose one of the following changes is made at a time, in either the endothelial cells or the smooth muscle cells. Which predictions about the effect of each change on the two relaxations are correct?</div>
+<div class="quiz-hint">Select all correct statements (4 of 6 are correct)</div>
+<ul class="quiz-options">
+<li data-correct="true">
+<label>
+<input type="checkbox" />
+<span>Preventing the Ca²⁺ rise in the endothelial cells abolishes the ACh relaxation, because Ca/CaM is needed to activate NOS</span>
+</label>
+</li>
+<li data-correct="false">
+<label>
+<input type="checkbox" />
+<span>Blocking M₃ receptors on the smooth muscle abolishes the ACh relaxation, because ACh relaxes the vessel by acting directly on smooth muscle M₃</span>
+</label>
+</li>
+<li data-correct="true">
+<label>
+<input type="checkbox" />
+<span>Inhibiting NOS abolishes the ACh relaxation but spares the nitroglycerin relaxation, because nitroglycerin supplies NO without NOS</span>
+</label>
+</li>
+<li data-correct="true">
+<label>
+<input type="checkbox" />
+<span>Damaging the endothelium turns the ACh response into constriction, because it removes ACh's indirect, NO-mediated relaxation, unmasking ACh's direct constriction through smooth muscle M₃</span>
+</label>
+</li>
+<li data-correct="false">
+<label>
+<input type="checkbox" />
+<span>Inhibiting PDE5 in the smooth muscle abolishes both relaxations, because PDE5 is the enzyme that makes cGMP in response to NO</span>
+</label>
+</li>
+<li data-correct="true">
+<label>
+<input type="checkbox" />
+<span>Inhibiting sGC in the smooth muscle abolishes both relaxations, because NO from either source acts through sGC</span>
+</label>
+</li>
+</ul>
+<div class="quiz-actions">
+<button class="btn btn-check" type="button">Check answers</button>
+<button class="btn ghost btn-reset" type="button" hidden>Try again</button>
+</div>
+<div class="quiz-result" role="status" hidden></div>
+<div class="quiz-explanation" hidden>
+<span class="eyebrow">Why</span>
+<p>A change removes only the ACh relaxation if it acts <strong>before NO is made</strong>, and removes both relaxations if it acts <strong>at or after sGC</strong>, where the two pathways meet. ACh acts on endothelial <strong>M₃</strong> (Gαq) → IP₃ → Ca²⁺ → <strong>Ca/CaM</strong> → <strong>NOS</strong> → NO, which diffuses into the smooth muscle; stopping the endothelial Ca²⁺ rise or inhibiting NOS stops NO production. Nitroglycerin supplies NO itself, so it needs neither step. NO from either source activates <strong>sGC</strong> → cGMP → <strong>PKG</strong> → relaxation, so inhibiting sGC blocks both. A damaged endothelium makes little NO, so the ACh relaxation is lost and, with the NO that normally outweighs it gone, ACh's direct effect on smooth muscle <strong>M₃</strong> (Gαq → Ca²⁺) shows as constriction; nitroglycerin still relaxes the artery because it supplies its own NO. <strong>Why the other options are wrong:</strong> the smooth muscle M₃ option swaps the direct and indirect effects, since ACh acting directly on smooth muscle M₃ contracts it; the PDE5 option confuses breakdown with synthesis, since PDE5 breaks cGMP down, so inhibiting it would strengthen both relaxations.</p>
+</div>
+</div>
+
+</section>
+
+<section class="topic" id="sec3-6">
+<div class="head">
+<h3 id="s-3-6">3.6 Intracellular TAAR1 &amp; Releaser Entry</h3>
+</div>
+<p>Amphetamine-type releasers act inside monoamine neurons (at VMAT2 and intracellular TAAR1), so they must first enter the neuron through plasma-membrane monoamine transporters.</p>
+<ul class="bullets">
+<li><strong>Transporter entry determines selectivity:</strong>
+<ul class="bullets">
+<li><strong>MDMA</strong> enters serotonin (5-HT) terminals primarily through <strong>SERT</strong>.</li>
+<li><strong>Amphetamine</strong> enters dopamine (DA) and norepinephrine (NE) terminals through <strong>DAT</strong> and <strong>NET</strong>.</li>
+</ul>
+</li>
+<li><strong>Interaction with an SSRI:</strong> An SSRI selectively blocks <strong>SERT</strong> (it does not block VMAT2, DAT, or NET). With SERT blocked, MDMA cannot enter 5-HT terminals efficiently, so its effects weaken sharply. Amphetamine still enters DA and NE terminals through DAT and NET, so an SSRI does not noticeably reduce amphetamine's effects.</li>
+<li><strong>Pathway:</strong> <code>MDMA → SERT entry (blocked by SSRI) → intracellular VMAT2 &amp; TAAR1 → 5-HT efflux</code>.</li>
+</ul>
+<p><em>→ Clinical relevance:</em> Patients taking an SSRI experience markedly blunted effects from MDMA because SERT blockade denies MDMA entry into 5-HT neurons.</p>
+<div class="quiz" data-quiz="p3-q6">
+<div class="quiz-label">
+<span>Self-Check Quiz · Question 6</span>
+<span class="reviewed">✓ Reviewed</span>
+</div>
+<div class="quiz-stem">A patient who takes an SSRI notices that MDMA has much weaker effects than before the SSRI was started. In another patient, an SSRI does not noticeably reduce amphetamine's effects. Which mechanisms explain these observations?</div>
+<div class="quiz-hint">Select all correct statements (3 of 5 are correct)</div>
+<ul class="quiz-options">
+<li data-correct="true">
+<label>
+<input type="checkbox" />
+<span>MDMA and amphetamine are both releasing agents, which act mainly after reuptake transporters carry them into neurons</span>
+</label>
+</li>
+<li data-correct="false">
+<label>
+<input type="checkbox" />
+<span>An SSRI also blocks VMAT2 in 5-HT neurons, so MDMA can no longer empty their vesicles</span>
+</label>
+</li>
+<li data-correct="true">
+<label>
+<input type="checkbox" />
+<span>MDMA is a SERT substrate that enters 5-HT neurons and releases 5-HT, so an SSRI, by blocking SERT, attenuates its effects</span>
+</label>
+</li>
+<li data-correct="false">
+<label>
+<input type="checkbox" />
+<span>MDMA blocks SERT without being carried through it, so the SSRI simply competes with it for the same site</span>
+</label>
+</li>
+<li data-correct="true">
+<label>
+<input type="checkbox" />
+<span>Amphetamine is mainly a DAT and NET substrate that releases DA and NE, so an SSRI leaves its effects largely intact</span>
+</label>
+</li>
+</ul>
+<div class="quiz-actions">
+<button class="btn btn-check" type="button">Check answers</button>
+<button class="btn ghost btn-reset" type="button" hidden>Try again</button>
+</div>
+<div class="quiz-result" role="status" hidden></div>
+<div class="quiz-explanation" hidden>
+<span class="eyebrow">Why</span>
+<p>Releasers are <strong>transporter substrates</strong>: they must be carried into the neuron, and once inside they run the same transporter <strong>backward</strong>. <strong>MDMA</strong> is a <strong>SERT</strong> substrate and enters 5-HT neurons through it, so an SSRI, which blocks SERT, keeps MDMA out of those neurons; with SERT blocked, the transporter also cannot carry 5-HT out, so MDMA's 5-HT release and its effects fall. <strong>Amphetamine</strong> is a substrate mainly of <strong>DAT</strong> and <strong>NET</strong> rather than SERT, so it enters DA and NE neurons and releases DA and NE through transporters an SSRI leaves free, and its effects are unchanged. <strong>Why the other options are wrong:</strong> the VMAT2 option gives the SSRI a second target, when an SSRI blocks only SERT; the option in which MDMA only blocks SERT misses that MDMA is a releaser, carried through SERT as a substrate before it runs the transporter backward.</p>
+</div>
+</div>
+
+</section>
+
+<div class="tab-footer-nav">
+<button class="btn btn-ui prev-tab-btn" type="button" data-prev-tab="tab-2-activetransport">← Previous: Section 2 · Active Transport</button>
+<button class="btn btn-ui next-tab-btn" type="button" data-next-tab="tab-4-neurons">Next: Section 4 · Neurons →</button>
+</div>
+</div>
+
+<!-- TAB 4: 4. Neurons -->
+<div class="tab-panel" id="tab-4-neurons" role="tabpanel" aria-labelledby="btn-tab-4-neurons">
+<div class="unit-eyebrow">Section 4 · Neurons</div>
+<div class="lede">
+<h1>4. Neurons</h1>
+</div>
+
+<blockquote class="board">
+<span class="label">Big picture</span>
+<ul class="bullets">
+<li>Autonomic nerves relay through a nicotinic ganglion, whereas somatic motor nerves run straight from the CNS to skeletal muscle without a ganglion.</li>
+<li>Tissue-restricted Naᵥ isoforms let a selective blocker suppress peripheral pain without sedating the brain or slowing the heart.</li>
+<li>Electrical synapses pass ions directly through gap junctions; chemical synapses release transmitter across a cleft with a brief delay.</li>
+</ul>
+</blockquote>
+
+<section class="topic" id="sec4-1">
+<div class="head">
+<h3 id="s-4-1">4.1 Peripheral Wiring: Somatic vs. Autonomic Pathways</h3>
+</div>
+<p>Both autonomic divisions pass through a nicotinic ganglion, whereas somatic motor neurons connect directly from the CNS to skeletal muscle with no ganglion.</p>
+<p>Read the table across each row to compare how peripheral efferent pathways are wired.</p>
+<div class="table-wrap">
+<table class="se">
+<thead>
+<tr>
+<th>Pathway</th>
+<th>Neuron chain</th>
+<th>Ganglionic transmitter &amp; receptor</th>
+<th>Target-organ transmitter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Sympathetic</strong></td>
+<td>Two neurons (pre- + postganglionic)</td>
+<td>Acetylcholine (ACh) → nicotinic (nAChR)</td>
+<td>Norepinephrine (NE) at most organs</td>
+</tr>
+<tr>
+<td><strong>Parasympathetic</strong></td>
+<td>Two neurons (pre- + postganglionic)</td>
+<td>ACh → nicotinic (nAChR)</td>
+<td>ACh → muscarinic (M)</td>
+</tr>
+<tr>
+<td><strong>Somatic motor</strong></td>
+<td>One neuron (no ganglion)</td>
+<td>None</td>
+<td>ACh → skeletal nAChR</td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul class="bullets">
+<li><strong>Ganglionic nicotinic blocker effect:</strong> Blocking nicotinic transmission at autonomic ganglia reduces <strong>both</strong> sympathetic and parasympathetic output, while <strong>skeletal muscle is spared</strong> because the somatic pathway has no ganglion.</li>
+<li><strong>Common mistake:</strong> Parasympathetic ganglia use nicotinic receptors (not muscarinic; muscarinic receptors sit at target organs), and ganglionic blockers do not block target-organ adrenergic receptors.</li>
+</ul>
+<div class="quiz" data-quiz="p4-q1">
+<div class="quiz-label">
+<span>Self-Check Quiz · Question 1</span>
+<span class="reviewed">✓ Reviewed</span>
+</div>
+<div class="quiz-stem">A patient receives a drug that blocks nicotinic transmission at autonomic ganglia throughout the body. Which predictions about the drug's effects follow from the wiring of the peripheral nervous system?</div>
+<div class="quiz-hint">Select all correct statements (3 of 5 are correct)</div>
+<ul class="quiz-options">
+<li data-correct="true">
+<label>
+<input type="checkbox" />
+<span>Skeletal muscle is spared, because somatic motor neurons reach muscle directly, with no ganglion in between</span>
+</label>
+</li>
+<li data-correct="false">
+<label>
+<input type="checkbox" />
+<span>Only sympathetic output falls, because parasympathetic ganglia transmit through muscarinic receptors</span>
+</label>
+</li>
+<li data-correct="false">
+<label>
+<input type="checkbox" />
+<span>Sweating continues, because the sympathetic fibers to sweat glands release ACh onto muscarinic receptors</span>
+</label>
+</li>
+<li data-correct="true">
+<label>
+<input type="checkbox" />
+<span>Both sympathetic and parasympathetic output fall, because both divisions use ACh at nicotinic receptors in their ganglia</span>
+</label>
+</li>
+<li data-correct="true">
+<label>
+<input type="checkbox" />
+<span>Adrenal Epi secretion falls, because preganglionic ACh excites chromaffin cells through nicotinic receptors</span>
+</label>
+</li>
+</ul>
+<div class="quiz-actions">
+<button class="btn btn-check" type="button">Check answers</button>
+<button class="btn ghost btn-reset" type="button" hidden>Try again</button>
+</div>
+<div class="quiz-result" role="status" hidden></div>
+<div class="quiz-explanation" hidden>
+<span class="eyebrow">Why</span>
+<p>Every autonomic pathway relays through a ganglion where preganglionic ACh acts on <strong>nicotinic</strong> receptors, whereas the somatic motor pathway has no ganglion. Blocking these ganglionic receptors therefore reduces <strong>both sympathetic and parasympathetic</strong> output. Adrenal Epi secretion also falls, because <strong>adrenal chromaffin cells</strong> behave like postganglionic neurons and are excited by preganglionic ACh through nicotinic receptors. Somatic motor neurons run from the CNS straight to skeletal muscle with <strong>no ganglion</strong> in between, so muscle is spared. <strong>Why the other options are wrong:</strong> the sympathetic-only option forgets that parasympathetic ganglia also use nicotinic receptors, since muscarinic receptors sit on the target organs; the sweating option misses that the cholinergic fibers to sweat glands are postganglionic, so blocking their ganglion still silences them.</p>
+</div>
+</div>
+
+</section>
+
+<section class="topic" id="sec4-2">
+<div class="head">
+<h3 id="s-4-2">4.2 Peripheral Pain Channels: Naᵥ1.7 &amp; Naᵥ1.8</h3>
+</div>
+<p>Voltage-gated sodium channels (Naᵥ) are tissue-specific, so targeting an isoform found mainly on peripheral pain neurons relieves pain without central or cardiac toxicity.</p>
+<ul class="bullets">
+<li><strong>Isoform localization:</strong> <strong>Naᵥ1.7</strong> and <strong>Naᵥ1.8</strong> sit mainly on peripheral pain-sensing neurons (nociceptors). Brain neurons rely on other CNS Naᵥ isoforms, and the cardiac action-potential upstroke relies on <strong>Naᵥ1.5</strong>.</li>
+<li><strong>Genetic proof (Naᵥ1.7):</strong> People born with two non-working copies of the Naᵥ1.7 gene feel no pain from burns or fractures. Their touch, muscle strength, and cognition remain normal.</li>
+<li><strong>Suzetrigine (selective Naᵥ1.8 blocker):</strong> Suppresses firing of peripheral nociceptors without acting on brain Naᵥ isoforms, non-pain touch fibers, or cardiac Naᵥ1.5.</li>
+</ul>
+<p><em>→ Clinical relevance:</em> Because suzetrigine targets peripheral Naᵥ1.8 and spares brain Naᵥ channels, it relieves pain without opioid-type sedation or respiratory depression, and without slowing heart conduction.</p>
+<div class="quiz" data-quiz="p4-q2">
+<div class="quiz-label">
+<span>Self-Check Quiz · Question 2</span>
+<span class="reviewed">✓ Reviewed</span>
+</div>
+<div class="quiz-stem">People born with two non-working copies of the Naᵥ1.7 gene feel no pain from burns or fractures, yet touch, strength, and thinking are normal. Suzetrigine, which targets Naᵥ1.8, relieves acute pain without sedation or breathing suppression. Which conclusions follow from these observations and from suzetrigine's mechanism?</div>
+<div class="quiz-hint">Select all correct statements (3 of 5 are correct)</div>
+<ul class="quiz-options">
+<li data-correct="false">
+<label>
+<input type="checkbox" />
+<span>Skeletal and heart muscle depend on Naᵥ1.7 and Naᵥ1.8 for their action potentials</span>
+</label>
+</li>
+<li data-correct="true">
+<label>
+<input type="checkbox" />
+<span>Suzetrigine binds Naᵥ1.8 outside the pore and holds it in the resting (closed) state</span>
+</label>
+</li>
+<li data-correct="false">
+<label>
+<input type="checkbox" />
+<span>Suzetrigine plugs the pore of open Naᵥ1.8 channels, as local anesthetics do</span>
+</label>
+</li>
+<li data-correct="true">
+<label>
+<input type="checkbox" />
+<span>Pain signaling depends on the Naᵥ subtypes found in peripheral pain-sensing neurons</span>
+</label>
+</li>
+<li data-correct="true">
+<label>
+<input type="checkbox" />
+<span>Suzetrigine spares the brain and heart because Naᵥ1.8 sits mainly on peripheral sensory neurons</span>
+</label>
+</li>
+</ul>
+<div class="quiz-actions">
+<button class="btn btn-check" type="button">Check answers</button>
+<button class="btn ghost btn-reset" type="button" hidden>Try again</button>
+</div>
+<div class="quiz-result" role="status" hidden></div>
+<div class="quiz-explanation" hidden>
+<span class="eyebrow">Why</span>
+<p><strong>Congenital insensitivity to pain</strong> shows that pain signaling depends on the Naᵥ subtypes of <strong>peripheral pain-sensing neurons</strong>, Naᵥ1.7 and Naᵥ1.8. Touch, movement, and thinking survive because other neurons and muscle use other Naᵥ subtypes, for example <strong>Naᵥ1.4</strong> in skeletal muscle and <strong>Naᵥ1.5</strong> in heart muscle. <strong>Suzetrigine</strong> binds Naᵥ1.8 outside the pore and holds it in the <strong>resting (closed) state</strong>. Because Naᵥ1.8 sits mainly on peripheral sensory neurons, suzetrigine blocks pain signals without brain or heart effects, so it causes no opioid-type sedation or breathing suppression. <strong>Why the other options are wrong:</strong> the muscle option assigns Naᵥ1.7 and Naᵥ1.8 to muscle, which would make loss of Naᵥ1.7 weaken muscle; the pore-plug option gives suzetrigine the mechanism of local anesthetics.</p>
+</div>
+</div>
+
+</section>
+
+<section class="topic" id="sec4-3">
+<div class="head">
+<h3 id="s-4-3">4.3 Electrical vs. Chemical Synapses</h3>
+</div>
+<p>Electrical synapses conduct bidirectionally and nearly instantaneously through gap junctions, whereas chemical synapses conduct in one direction across a synaptic cleft after a ~1 ms delay.</p>
+<ul class="bullets">
+<li><strong>Electrical synapse (cardiac intercalated discs):</strong> Adjacent heart muscle cells connect through <strong>gap junctions</strong> (connexon channels) that pass ions directly. Excitation spreads almost instantly in either direction.</li>
+<li><strong>Chemical synapse (neuromuscular junction, NMJ):</strong> A motor nerve action potential opens presynaptic Caᵥ channels and releases ACh across a cleft onto muscle nAChRs. Transmission runs in one direction after a ~1 ms synaptic delay.</li>
+<li><strong>Common mistake:</strong> Heart cells do not use a narrower chemical cleft or fast GPCRs for cell-to-cell conduction, and the NMJ has no gap junctions.</li>
+</ul>
+<div class="quiz" data-quiz="p4-q3">
+<div class="quiz-label">
+<span>Self-Check Quiz · Question 3</span>
+<span class="reviewed">✓ Reviewed</span>
+</div>
+<div class="quiz-stem">Excitation spreads between heart muscle cells almost instantly and in either direction. At the neuromuscular junction (NMJ), a motor neuron excites a skeletal muscle fiber in one direction only, after a delay of about 1 ms, yet its small terminal produces a large end-plate response. Which features of the two junctions explain these differences?</div>
+<div class="quiz-hint">Select all correct statements (3 of 5 are correct)</div>
+<ul class="quiz-options">
+<li data-correct="false">
+<label>
+<input type="checkbox" />
+<span>At the NMJ, ions pass from nerve to muscle through gap junctions that open after a 1 ms delay</span>
+</label>
+</li>
+<li data-correct="true">
+<label>
+<input type="checkbox" />
+<span>At the NMJ, ACh must be released, cross a cleft, and bind receptors, which causes the delay</span>
+</label>
+</li>
+<li data-correct="false">
+<label>
+<input type="checkbox" />
+<span>Gap junctions amplify the signal, so each heart cell receives more current than the cell before it</span>
+</label>
+</li>
+<li data-correct="true">
+<label>
+<input type="checkbox" />
+<span>Heart cells are joined by gap junctions, so ions flow directly from one cell to the next</span>
+</label>
+</li>
+<li data-correct="true">
+<label>
+<input type="checkbox" />
+<span>One vesicle releases thousands of ACh molecules that open many receptors, amplifying the signal</span>
+</label>
+</li>
+</ul>
+<div class="quiz-actions">
+<button class="btn btn-check" type="button">Check answers</button>
+<button class="btn ghost btn-reset" type="button" hidden>Try again</button>
+</div>
+<div class="quiz-result" role="status" hidden></div>
+<div class="quiz-explanation" hidden>
+<span class="eyebrow">Why</span>
+<p><strong>Electrical synapses</strong> are fastest, whereas <strong>chemical synapses</strong> add a short delay in exchange for one-way control and amplification. Heart cells are joined by <strong>gap junctions</strong>, so ions flow directly from cell to cell with no delay and usually in either direction. At the neuromuscular junction, a <strong>synaptic cleft</strong> separates the cells: ACh must be released, cross the cleft, and bind receptors, which takes about 1 ms and runs only from nerve to muscle. Each vesicle releases thousands of ACh molecules that open many receptors, so the chemical synapse <strong>amplifies</strong> the signal. <strong>Why the other options are wrong:</strong> the option placing gap junctions at the NMJ makes it an electrical synapse, when it is the model chemical synapse; the option letting gap junctions amplify reverses the comparison, since current spreads through them passively.</p>
+</div>
+</div>
+
+</section>
+
+<div class="tab-footer-nav">
+<button class="btn btn-ui prev-tab-btn" type="button" data-prev-tab="tab-3-receptors">← Previous: Section 3 · Receptors</button>
+<button class="btn btn-ui next-tab-btn" type="button" data-next-tab="tab-5-muscle">Next: Section 5 · Muscle →</button>
+</div>
+</div>
+
+<!-- TAB 5: 5. Muscle Cells -->
+<div class="tab-panel" id="tab-5-muscle" role="tabpanel" aria-labelledby="btn-tab-5-muscle">
+<div class="unit-eyebrow">Section 5 · Muscle</div>
+<div class="lede">
+<h1>5. Muscle Cells</h1>
+</div>
+
+<blockquote class="board">
+<span class="label">Big picture</span>
+<ul class="bullets">
+<li>Motor-nerve acetylcholine (ACh) supply depends on saturable choline uptake (ChT) and H⁺-driven vesicle loading (VAChT).</li>
+<li>Ventricular gap junctions plus a Caᵥ1.2 plateau synchronize beats and prevent tetanus; lidocaine targets fast-cycling Naᵥ1.5 while β₁-blockers lower nodal cAMP.</li>
+<li>Smooth muscle contracts via gap-junction waves, Gαq/IP₃ signals, or stretch-activated TRP/Caᵥ1.2 channels, and β₂ signaling opposes airway M₃ constriction.</li>
+</ul>
+</blockquote>
+
+<section class="topic" id="sec5-1">
+<div class="head">
+<h3 id="s-5-1">5.1 Neuromuscular Junction ACh Synthesis &amp; Loading</h3>
+</div>
+<p>At the motor nerve terminal, acetylcholine (ACh) supply relies on Na⁺-coupled choline uptake through ChT and H⁺-coupled vesicle loading through VAChT.</p>
+<ul class="bullets">
+<li><strong>Choline uptake (ChT):</strong> The high-affinity Na⁺/choline symporter (ChT) reclaims choline from cleft ACh breakdown. Because ChT normally operates near its Vₘₐₓ (near saturation), extra dietary choline barely increases ACh synthesis.</li>
+<li><strong>Vesicle loading (VAChT):</strong> Newly synthesized ACh is loaded into synaptic vesicles by the H⁺/ACh antiporter <strong>VAChT</strong> (not pumped directly into the cleft).</li>
+<li><strong>Pathway:</strong> <code>Cleft choline → ChT uptake (near Vₘₐₓ) → ACh synthesis → VAChT vesicle loading → exocytic ACh release</code>.</li>
+<li><strong>Blocking either transporter:</strong> Blocking <strong>ChT</strong> starves ACh synthesis, and blocking <strong>VAChT</strong> leaves vesicles empty — both lower ACh release. Neither transporter inhibits cleft acetylcholinesterase (AChE).</li>
+</ul>
+<div class="quiz" data-quiz="p5-q1">
+<div class="quiz-label">
+<span>Self-Check Quiz · Question 1</span>
+<span class="reviewed">✓ Reviewed</span>
+</div>
+<div class="quiz-stem">Which statements correctly describe how the ACh supply at the neuromuscular junction depends on choline uptake and vesicle loading?</div>
+<div class="quiz-hint">Select all correct statements (3 of 5 are correct)</div>
+<ul class="quiz-options">
+<li data-correct="true">
+<label>
+<input type="checkbox" />
+<span>Extra dietary choline barely changes ACh synthesis, because the Na⁺/choline symporter (ChT) already works near its maximum</span>
+</label>
+</li>
+<li data-correct="true">
+<label>
+<input type="checkbox" />
+<span>Blocking ChT reduces choline uptake into the motor terminal, so less new ACh can be made</span>
+</label>
+</li>
+<li data-correct="false">
+<label>
+<input type="checkbox" />
+<span>High-dose dietary choline doubles ACh release, because ChT normally works far below its maximum</span>
+</label>
+</li>
+<li data-correct="false">
+<label>
+<input type="checkbox" />
+<span>A VAChT inhibitor raises cleft ACh, because it also inhibits AChE at the end-plate</span>
+</label>
+</li>
+<li data-correct="true">
+<label>
+<input type="checkbox" />
+<span>Blocking the vesicular ACh transporter (VAChT) stops ACh loading into vesicles, so less ACh is released per impulse</span>
+</label>
+</li>
+</ul>
+<div class="quiz-actions">
+<button class="btn btn-check" type="button">Check answers</button>
+<button class="btn ghost btn-reset" type="button" hidden>Try again</button>
+</div>
+<div class="quiz-result" role="status" hidden></div>
+<div class="quiz-explanation" hidden>
+<span class="eyebrow">Why</span>
+<p>The motor terminal can release only the ACh that its vesicles hold, so ACh supply depends on two transport steps. The <strong>Na⁺/choline symporter (ChT)</strong> brings choline back into the terminal to make new ACh, and the <strong>vesicular ACh transporter (VAChT)</strong> loads ACh into vesicles. Extra <strong>dietary choline</strong> barely changes ACh synthesis, because ChT already works near its maximum. Blocking <strong>ChT</strong> starves the terminal of choline, and blocking <strong>VAChT</strong> leaves ACh outside the vesicles, so both lower the ACh released per impulse. <strong>Why the other options are wrong:</strong> the option claiming dietary choline doubles release assumes ChT works far below its maximum, when it already works near it; the option claiming a VAChT inhibitor blocks AChE confuses vesicle loading with ACh breakdown in the cleft.</p>
+</div>
+</div>
+
+</section>
+
+<section class="topic" id="sec5-2">
+<div class="head">
+<h3 id="s-5-2">5.2 Ventricular Action Potential &amp; Prevention of Tetanus</h3>
+</div>
+<p>Gap junctions let ventricular muscle contract as one coordinated unit, while a long Caᵥ1.2-held plateau keeps Naᵥ1.5 inactivated long enough to prevent tetanic fusion.</p>
+<ul class="bullets">
+<li><strong>Coordinated contraction:</strong> Ventricular myocytes remain separate cells (not fused multinucleated fibers like skeletal muscle), joined electrically by <strong>gap junctions</strong> that spread Phase 0 depolarization rapidly across the myocardium.</li>
+<li><strong>Long refractory period:</strong> During <strong>Phase 2 (plateau)</strong>, inward Ca²⁺ current through <strong>Caᵥ1.2</strong> balances outward K⁺ current and holds the cell depolarized for hundreds of milliseconds. That sustained depolarization keeps <strong>Naᵥ1.5</strong> channels <strong>inactivated</strong> until Phase 3 repolarization (driven by Kᵥ11.1/hERG), preventing another action potential until relaxation begins.</li>
+<li><strong>Contrast with skeletal muscle:</strong> Skeletal muscle has a brief (~2 ms) action potential and short refractory period, so high-frequency nerve firing can fuse twitches into tetanus. Ventricular muscle cannot tetanize, ensuring chambers relax and refill between beats.</li>
+<li><strong>Common mistake:</strong> Kᵥ11.1 (hERG) repolarizes during Phase 3 (not Phase 1), and cardiac muscle uses Caᵥ1.2–RyR2 (not skeletal Caᵥ1.1–RyR1).</li>
+</ul>
+<div class="quiz" data-quiz="p5-q2">
+<div class="quiz-label">
+<span>Self-Check Quiz · Question 2</span>
+<span class="reviewed">✓ Reviewed</span>
+</div>
+<div class="quiz-stem">High-frequency nerve firing can drive skeletal muscle into a fused tetanic contraction. Ventricular muscle instead contracts as one coordinated unit and relaxes between beats, even at a fast heart rate. Which properties of ventricular conduction and the ventricular action potential explain this behavior?</div>
+<div class="quiz-hint">Select all correct statements (3 of 5 are correct)</div>
+<ul class="quiz-options">
+<li data-correct="false">
+<label>
+<input type="checkbox" />
+<span>Fast Naᵥ1.5 channels stay open through the Phase 2 plateau and carry most of its inward current</span>
+</label>
+</li>
+<li data-correct="true">
+<label>
+<input type="checkbox" />
+<span>Gap junctions in the intercalated discs pass depolarizing current, bringing neighboring cells to the Naᵥ1.5 threshold together</span>
+</label>
+</li>
+<li data-correct="true">
+<label>
+<input type="checkbox" />
+<span>The Phase 2 plateau is held by Ca²⁺ entry through Caᵥ1.2, balanced by outward K⁺ currents</span>
+</label>
+</li>
+<li data-correct="false">
+<label>
+<input type="checkbox" />
+<span>The ventricular action potential lasts only a few milliseconds, so each twitch ends before the next stimulus arrives</span>
+</label>
+</li>
+<li data-correct="true">
+<label>
+<input type="checkbox" />
+<span>Naᵥ1.5 stays inactivated through the plateau, so the long effective refractory period keeps twitches from adding up</span>
+</label>
+</li>
+</ul>
+<div class="quiz-actions">
+<button class="btn btn-check" type="button">Check answers</button>
+<button class="btn ghost btn-reset" type="button" hidden>Try again</button>
+</div>
+<div class="quiz-result" role="status" hidden></div>
+<div class="quiz-explanation" hidden>
+<span class="eyebrow">Why</span>
+<p>Heart cells are separate cells joined at <strong>intercalated discs</strong>, where <strong>gap junctions</strong> pass depolarizing current from cell to cell and bring neighbors to the <strong>Naᵥ1.5</strong> threshold, so the ventricle fires as one unit. After the fast Phase 0 upstroke, the ventricular action potential has a long <strong>Phase 2 plateau</strong> (about 200–300 ms), held by Ca²⁺ entry through <strong>Caᵥ1.2</strong> balanced by outward K⁺ currents. Naᵥ1.5 stays inactivated through the plateau, so the <strong>effective refractory period (ERP)</strong> lasts almost as long as the contraction. A second action potential cannot fire until the ventricle has largely relaxed, so twitches cannot add up into tetanus. <strong>Why the other options are wrong:</strong> the option keeping Naᵥ1.5 open through the plateau ignores that Naᵥ1.5 inactivates in Phase 1, right after the upstroke; the option giving the ventricle an action potential of a few milliseconds ignores the 200–300 ms plateau.</p>
+</div>
+</div>
+
+</section>
+
+<section class="topic" id="sec5-3">
+<div class="head">
+<h3 id="s-5-3">5.3 Cardiac Drugs: Lidocaine &amp; β-Blockers</h3>
+</div>
+<p>Lidocaine suppresses fast ventricular arrhythmias through use-dependent Naᵥ1.5 block, whereas β-blockers slow AV nodal conduction by lowering nodal cAMP and PKA.</p>
+<ul class="bullets">
+<li><strong>Lidocaine (use-dependent Naᵥ1.5 block):</strong> Binds preferentially to open/inactivated <strong>Naᵥ1.5</strong> channels and unbinds quickly during diastole. During rapid ventricular tachycardia, short diastoles let block accumulate beat by beat. At normal heart rates, longer diastoles let block fade so conduction normalizes. (Does not block hERG or resting Caᵥ1.2, and does not depend on epinephrine (Epi).)</li>
+<li><strong>Metoprolol (β₁-selective blocker):</strong> Blocks nodal <strong>β₁</strong> receptors (Gαs) to lower <strong>cAMP</strong> and <strong>PKA</strong>, slowing AV nodal conduction in rapid atrial fibrillation. (Does not directly plug Caᵥ1.2, activate M₂, or inhibit the Na⁺/K⁺ pump.)</li>
+</ul>
+<p><em>→ Clinical relevance:</em> Lidocaine terminates ventricular tachycardia with minimal slowing at normal sinus rates, while metoprolol slows AV nodal conduction during atrial fibrillation.</p>
+<div class="quiz" data-quiz="p5-q3">
+<div class="quiz-label">
+<span>Self-Check Quiz · Question 3</span>
+<span class="reviewed">✓ Reviewed</span>
+</div>
+<div class="quiz-stem">A patient with ventricular tachycardia receives IV lidocaine, which stops the tachycardia but has little effect on ventricular conduction once a normal heart rate returns. A second patient with rapid atrial fibrillation receives metoprolol, a β-blocker, to slow AV nodal conduction. Which mechanisms explain these drug effects?</div>
+<div class="quiz-hint">Select all correct statements (3 of 5 are correct)</div>
+<ul class="quiz-options">
+<li data-correct="false">
+<label>
+<input type="checkbox" />
+<span>Lidocaine stops the tachycardia by blocking β₁ receptors on ventricular cells, lowering cAMP</span>
+</label>
+</li>
+<li data-correct="true">
+<label>
+<input type="checkbox" />
+<span>At a normal heart rate, channels have time to recover between beats, so lidocaine has little effect on conduction</span>
+</label>
+</li>
+<li data-correct="true">
+<label>
+<input type="checkbox" />
+<span>Lidocaine block is use-dependent: at fast rates, channels have less time between beats to recover, so block builds</span>
+</label>
+</li>
+<li data-correct="true">
+<label>
+<input type="checkbox" />
+<span>Metoprolol blocks nodal β₁ receptors, lowering cAMP and PKA activity, so AV conduction slows</span>
+</label>
+</li>
+<li data-correct="false">
+<label>
+<input type="checkbox" />
+<span>Metoprolol slows AV conduction by entering and plugging the open nodal Caᵥ1.2 pore, as verapamil does</span>
+</label>
+</li>
+</ul>
+<div class="quiz-actions">
+<button class="btn btn-check" type="button">Check answers</button>
+<button class="btn ghost btn-reset" type="button" hidden>Try again</button>
+</div>
+<div class="quiz-result" role="status" hidden></div>
+<div class="quiz-explanation" hidden>
+<span class="eyebrow">Why</span>
+<p>Ventricular cells fire through fast <strong>Naᵥ1.5</strong> channels, and their quick <strong>Phase 0</strong> upstroke sets how fast the impulse spreads through the ventricles (<strong>ventricular conduction</strong>). AV nodal cells have few working Naᵥ1.5 channels, so their slower Phase 0 is carried by <strong>Caᵥ1.2</strong>. This Ca²⁺ current sets the speed of <strong>AV nodal conduction</strong>, and <strong>β₁</strong>–cAMP–PKA signaling makes it larger. <strong>Lidocaine</strong> blocks Naᵥ1.5, which slows the ventricular Phase 0 upstroke and conduction. The block is <strong>use-dependent</strong>: the drug binds open and inactivated channels, so block builds when channels have little time between beats to recover. During the tachycardia, beats come so fast that block builds up and stops the rhythm; at a normal rate, channels recover between beats, so conduction is little affected. <strong>Metoprolol</strong>, a β-blocker, blocks nodal β₁ receptors and lowers cAMP and PKA activity, so the nodal Caᵥ1.2 current shrinks and AV conduction slows. <strong>Why the other options are wrong:</strong> the option crediting lidocaine with β₁ block confuses Naᵥ1.5 block (Class 1) with β-blockade (Class 2); the option claiming metoprolol plugs the nodal Caᵥ1.2 pore confuses β₁ receptor block with the open-pore block of verapamil (Class 4).</p>
+</div>
+</div>
+
+</section>
+
+<section class="topic" id="sec5-4">
+<div class="head">
+<h3 id="s-5-4">5.4 Smooth Muscle Coupling &amp; Activation Routes</h3>
+</div>
+<p>Smooth muscle ranges from gap-junction-coupled visceral sheets to nerve-driven multiunit fibers. It can also contract without action potentials via Gαq–IP₃ or stretch-opened TRP and Caᵥ1.2 channels.</p>
+<ul class="bullets">
+<li><strong>Single-unit vs. multiunit organization:</strong>
+<ul class="bullets">
+<li><strong>Single-unit (small intestine):</strong> Cells are linked by <strong>gap junctions</strong> (not fused into multinucleated fibers) and generate spontaneous coordinated waves even after extrinsic nerves are cut.</li>
+<li><strong>Multiunit (iris dilator):</strong> Cells lack extensive gap-junction coupling and contract only when autonomic nerves fire.</li>
+</ul>
+</li>
+<li><strong>Activation without action potentials (renal arterioles):</strong>
+<ul class="bullets">
+<li><strong>Pharmacomechanical coupling:</strong> Gαq agonists → PLC → <strong>IP₃</strong> → SR Ca²⁺ release → contraction without needing a spike (whereas cAMP relaxes smooth muscle).</li>
+<li><strong>Myogenic stretch response:</strong> Rising blood pressure stretches arteriolar smooth muscle → opens mechanosensitive <strong>TRP</strong> cation channels → depolarization → opens <strong>Caᵥ1.2</strong> channels → Ca²⁺ influx → vasoconstriction.</li>
+</ul>
+</li>
+<li><strong>Common mistake:</strong> Smooth muscle does not use skeletal Caᵥ1.1–RyR1 coupling, fast Naᵥ1.4 spikes, or HCN4 pacemakers.</li>
+</ul>
+<div class="quiz" data-quiz="p5-q4">
+<div class="quiz-label">
+<span>Self-Check Quiz · Question 4</span>
+<span class="reviewed">✓ Reviewed</span>
+</div>
+<div class="quiz-stem">The small intestine keeps contracting in coordinated waves after its outside nerves are cut, whereas the iris dilator contracts only when its autonomic nerves fire. Kidney arterioles constrict when exposed to phenylephrine without firing an action potential, and also when stretched by rising blood pressure. Which mechanisms explain these smooth muscle properties?</div>
+<div class="quiz-hint">Select all correct statements (3 of 5 are correct)</div>
+<ul class="quiz-options">
+<li data-correct="false">
+<label>
+<input type="checkbox" />
+<span>Smooth muscle action potentials are carried by fast Naᵥ channels, as in skeletal muscle</span>
+</label>
+</li>
+<li data-correct="true">
+<label>
+<input type="checkbox" />
+<span>Gut muscle is single-unit, coupled by gap junctions and paced by interstitial cells of Cajal; iris muscle is multiunit and nerve-driven</span>
+</label>
+</li>
+<li data-correct="true">
+<label>
+<input type="checkbox" />
+<span>Phenylephrine, an α₁ (Gαq) agonist, releases SR Ca²⁺ through IP₃ without an action potential (pharmacomechanical coupling)</span>
+</label>
+</li>
+<li data-correct="false">
+<label>
+<input type="checkbox" />
+<span>Caveolae work like T-tubules, mechanically linking Caᵥ1.1 voltage sensors to RyR1 in the SR</span>
+</label>
+</li>
+<li data-correct="true">
+<label>
+<input type="checkbox" />
+<span>Stretch opens TRP cation channels, and the depolarization opens Caᵥ1.2 channels (the myogenic response)</span>
+</label>
+</li>
+</ul>
+<div class="quiz-actions">
+<button class="btn btn-check" type="button">Check answers</button>
+<button class="btn ghost btn-reset" type="button" hidden>Try again</button>
+</div>
+<div class="quiz-result" role="status" hidden></div>
+<div class="quiz-explanation" hidden>
+<span class="eyebrow">Why</span>
+<p><strong>Single-unit</strong> smooth muscle, such as the gut wall, is coupled by <strong>gap junctions</strong> and paced by spontaneous slow waves from <strong>interstitial cells of Cajal</strong>, so it contracts as one sheet without outside nerves. <strong>Multiunit</strong> smooth muscle, such as the iris, has few gap junctions, and each cell contracts only when its own nerve fires. Smooth muscle has no T-tubules; its <strong>caveolae</strong> hold <strong>Caᵥ1.2</strong> and <strong>Caᵥ3.2</strong>. <strong>α₁ (Gαq)</strong> agonists such as <strong>phenylephrine</strong> release SR Ca²⁺ through <strong>IP₃</strong> with no action potential (<strong>pharmacomechanical coupling</strong>). Stretch opens <strong>TRP</strong> cation channels, and the depolarization opens Caᵥ1.2 (the <strong>myogenic response</strong>). <strong>Why the other options are wrong:</strong> the option giving smooth muscle fast Naᵥ spikes confuses it with skeletal muscle, when smooth muscle action potentials are Ca²⁺-based; the option giving caveolae mechanical Caᵥ1.1–RyR1 coupling transfers the skeletal triad to smooth muscle.</p>
+</div>
+</div>
+
+</section>
+
+<section class="topic" id="sec5-5">
+<div class="head">
+<h3 id="s-5-5">5.5 β-Adrenoceptor Selectivity in Heart vs. Airways</h3>
+</div>
+<p>Heart nodes rely on β₁ receptors, whereas airway smooth muscle relies on β₂ receptors to oppose vagal M₃ bronchoconstriction — making β₁ selectivity critical in patients with asthma.</p>
+<ul class="bullets">
+<li><strong>Receptor map:</strong>
+<ul class="bullets">
+<li><strong>Cardiac SA/AV nodes:</strong> <strong>β₁</strong> (Gαs → ↑ cAMP) accelerates rate and conduction.</li>
+<li><strong>Airway smooth muscle:</strong> <strong>β₂</strong> (Gαs → ↑ cAMP) relaxes airways, opposing parasympathetic vagal <strong>M₃</strong> (Gαq → IP₃) constriction.</li>
+</ul>
+</li>
+<li><strong>Non-selective β-blocker (propranolol):</strong> Blocks cardiac β₁ <em>and</em> airway <strong>β₂</strong> → leaves vagal M₃ constriction unopposed (triggering wheezing) and competes with rescue β₂-agonists (albuterol) at β₂ receptors.</li>
+<li><strong>β₁-selective blocker (metoprolol, at low doses):</strong> Blocks cardiac β₁ to slow heart rate while largely sparing airway β₂ receptors.</li>
+<li><strong>Common mistake:</strong> Propranolol does not activate M₃ directly or inactivate adenylyl cyclase permanently, β₂ couples to Gαs (not Gαi), and metoprolol does not plug Caᵥ1.2 or HCN4.</li>
+</ul>
+<p><em>→ Clinical relevance:</em> Switching an asthma patient with angina from propranolol to low-dose metoprolol maintains cardiac rate control without provoking bronchospasm or blunting rescue albuterol.</p>
+<div class="quiz" data-quiz="p5-q5">
+<div class="quiz-label">
+<span>Self-Check Quiz · Question 5</span>
+<span class="reviewed">✓ Reviewed</span>
+</div>
+<div class="quiz-stem">A patient with asthma and stable angina starts propranolol and develops wheezing that responds poorly to a rescue dose of albuterol. Switching to low-dose metoprolol slows the heart rate as intended without worsening the asthma. Which mechanisms explain these cardiac and airway responses?</div>
+<div class="quiz-hint">Select all correct statements (3 of 5 are correct)</div>
+<ul class="quiz-options">
+<li data-correct="false">
+<label>
+<input type="checkbox" />
+<span>Metoprolol spares the airway because airway β₂ receptors couple to Gαi and do not affect smooth muscle tone</span>
+</label>
+</li>
+<li data-correct="true">
+<label>
+<input type="checkbox" />
+<span>Propranolol blocks airway β₂ receptors, removing Gαs–cAMP relaxation, so vagal M₃ (Gαq) constriction goes unopposed</span>
+</label>
+</li>
+<li data-correct="false">
+<label>
+<input type="checkbox" />
+<span>Propranolol causes bronchospasm by directly activating M₃ receptors on airway smooth muscle</span>
+</label>
+</li>
+<li data-correct="true">
+<label>
+<input type="checkbox" />
+<span>Propranolol competes with albuterol at β₂ receptors, so a higher albuterol concentration is needed for the same effect</span>
+</label>
+</li>
+<li data-correct="true">
+<label>
+<input type="checkbox" />
+<span>Low-dose metoprolol blocks heart β₁ receptors while largely sparing airway β₂ receptors</span>
+</label>
+</li>
+</ul>
+<div class="quiz-actions">
+<button class="btn btn-check" type="button">Check answers</button>
+<button class="btn ghost btn-reset" type="button" hidden>Try again</button>
+</div>
+<div class="quiz-result" role="status" hidden></div>
+<div class="quiz-explanation" hidden>
+<span class="eyebrow">Why</span>
+<p>Heart rate and force depend on <strong>β₁</strong> receptors, whereas airway relaxation depends on <strong>β₂</strong> receptors. <strong>Propranolol</strong> blocks both. In the airway, losing β₂–<strong>Gαs–cAMP</strong> relaxation leaves vagal <strong>M₃ (Gαq)</strong> constriction unopposed, so the patient wheezes. Propranolol also competes with <strong>albuterol</strong> at β₂ receptors, so a higher albuterol concentration is needed for the same effect. <strong>Metoprolol</strong> is <strong>β₁-selective</strong>: at low doses it blocks heart β₁ receptors while largely sparing airway β₂ receptors; the selectivity is relative and fades at higher doses. <strong>Why the other options are wrong:</strong> the option coupling airway β₂ receptors to Gαi inverts their Gαs relaxing signal; the option claiming propranolol activates M₃ confuses the loss of opposing β₂ relaxation with muscarinic agonism.</p>
+</div>
+</div>
+
+</section>
+
+<div class="tab-footer-nav">
+<button class="btn btn-ui prev-tab-btn" type="button" data-prev-tab="tab-4-neurons">← Previous: Section 4 · Neurons</button>
+<button class="btn btn-ui" type="button" onclick="window.scrollTo({top: 0});">↑ Back to Top</button>
+</div>
+</div>
+
+<footer class="end">
+<div><strong>FBMS1 · 0. Final Review (SG 1–5): FBMS1 Final Review — Core Mechanisms</strong></div>
+<div>Self-study companion integrating foundational physiology, pathophysiology, and pharmacology with 25 interactive practice questions.</div>
+<div>Prepared by WX Shi · <a href="mailto:wshi@llu.edu">wshi@llu.edu</a> · Updated November 30, 2026</div>
+</footer>
+</main>
+
+<script>
+  (function () {
+    var THEME_KEY = 'sf10-ess1-theme';
+    var REVIEWED_KEY = 'sf10-ess1-study-reviewed';
+    var ACTIVE_TAB_KEY = 'sf10-ess1-active-tab';
+
+    // 1. Theme Management
+    var toggleBtn = document.getElementById('theme-toggle');
+    var iconEl = document.getElementById('theme-toggle-icon');
+    var labelEl = document.getElementById('theme-toggle-label');
+
+    function currentTheme() {
+      var attr = document.documentElement.getAttribute('data-theme');
+      if (attr === 'light' || attr === 'dark') return attr;
+      return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    }
+
+    function paintToggle() {
+      var t = currentTheme();
+      if (t === 'dark') { iconEl.textContent = '☾'; labelEl.textContent = 'Dark'; }
+      else { iconEl.textContent = '☀︎'; labelEl.textContent = 'Light'; }
+    }
+
+    if (toggleBtn) {
+      toggleBtn.addEventListener('click', function () {
+        var next = currentTheme() === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+        paintToggle();
+      });
+      paintToggle();
+    }
+
+    // 2. Fisher-Yates Option Shuffle (§4.C.1)
+    function shuffleOptions(quizEl) {
+      var ul = quizEl.querySelector('.quiz-options');
+      if (!ul) return;
+      var items = Array.prototype.slice.call(ul.children);
+      for (var i = items.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        ul.appendChild(items[j]);
+        items.splice(j, 1);
+      }
+    }
+
+    // 3. Tab Switching & Deep Linking (§4.C.4)
+    var tabBtns = document.querySelectorAll('.tab-btn');
+    var tabPanels = document.querySelectorAll('.tab-panel');
+    var subnavBars = document.querySelectorAll('.subnav-bar');
+
+    function switchTab(targetTabId, updateHash) {
+      tabBtns.forEach(function (b) {
+        var isTarget = b.getAttribute('data-tab-target') === targetTabId;
+        b.classList.toggle('active', isTarget);
+        b.setAttribute('aria-selected', isTarget ? 'true' : 'false');
+        b.setAttribute('tabindex', isTarget ? '0' : '-1');
+      });
+      tabPanels.forEach(function (p) {
+        p.classList.toggle('active', p.id === targetTabId);
+      });
+      subnavBars.forEach(function (sn) {
+        sn.classList.toggle('active', sn.getAttribute('data-tab-for') === targetTabId);
+      });
+      try { localStorage.setItem(ACTIVE_TAB_KEY, targetTabId); } catch (e) {}
+      if (updateHash) {
+        history.replaceState(null, null, '#' + targetTabId);
+      }
+    }
+
+    tabBtns.forEach(function (btn, i) {
+      btn.addEventListener('click', function () {
+        switchTab(this.getAttribute('data-tab-target'), true);
+      });
+      // Arrow / Home / End move between tabs (WAI-ARIA tabs pattern)
+      btn.addEventListener('keydown', function (e) {
+        var n = tabBtns.length, to = -1;
+        if (e.key === 'ArrowRight') to = (i + 1) % n;
+        else if (e.key === 'ArrowLeft') to = (i - 1 + n) % n;
+        else if (e.key === 'Home') to = 0;
+        else if (e.key === 'End') to = n - 1;
+        if (to < 0) return;
+        e.preventDefault();
+        tabBtns[to].focus();
+        switchTab(tabBtns[to].getAttribute('data-tab-target'), true);
+      });
+    });
+
+    // Tab footer jump buttons
+    document.querySelectorAll('.next-tab-btn, .prev-tab-btn').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var target = this.getAttribute('data-next-tab') || this.getAttribute('data-prev-tab');
+        if (target) {
+          switchTab(target, true);
+          window.scrollTo({ top: 0 });
+        }
+      });
+    });
+
+    // In-page hash links across tabs (e.g. Module at a Glance section links)
+    document.addEventListener('click', function (e) {
+      var link = e.target.closest('a[href^="#"]');
+      if (!link) return;
+      var hash = link.getAttribute('href');
+      if (!hash || hash.length < 2) return;
+      var targetEl = document.getElementById(hash.slice(1));
+      if (!targetEl) return;
+      var panel = targetEl.closest('.tab-panel');
+      if (panel && !panel.classList.contains('active')) {
+        e.preventDefault();
+        switchTab(panel.id, false);
+        history.replaceState(null, null, hash);
+        setTimeout(function () {
+          targetEl.scrollIntoView();
+        }, 40);
+      }
+    });
+
+    // 4. Reviewed Quizzes State & Progress
+    function getReviewed() {
+      try {
+        return JSON.parse(localStorage.getItem(REVIEWED_KEY)) || [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveReviewed(arr) {
+      try {
+        localStorage.setItem(REVIEWED_KEY, JSON.stringify(arr));
+      } catch (e) {}
+    }
+
+    function updateProgress() {
+      var reviewed = getReviewed();
+      var allQuizzes = document.querySelectorAll('.quiz');
+      var total = allQuizzes.length;
+      var checkedCount = 0;
+
+      allQuizzes.forEach(function (q) {
+        var qid = q.getAttribute('data-quiz');
+        if (reviewed.indexOf(qid) !== -1) {
+          q.setAttribute('data-reviewed', 'true');
+          checkedCount++;
+        } else {
+          q.removeAttribute('data-reviewed');
+        }
+      });
+
+      var progEl = document.getElementById('progress');
+      if (progEl) {
+        progEl.innerHTML = '<span class="prog-n">' + checkedCount + ' / ' + total + '</span><span class="prog-l"> questions checked</span>';
+      }
+
+      // Update per-tab badges
+      tabBtns.forEach(function (btn) {
+        var tabId = btn.getAttribute('data-tab-target');
+        var panel = document.getElementById(tabId);
+        if (!panel) return;
+        var panelQuizzes = panel.querySelectorAll('.quiz');
+        var badge = btn.querySelector('.tab-badge');
+        if (badge && panelQuizzes.length > 0) {
+          var tabTotal = panelQuizzes.length;
+          var tabChecked = 0;
+          panelQuizzes.forEach(function (pq) {
+            if (reviewed.indexOf(pq.getAttribute('data-quiz')) !== -1) tabChecked++;
+          });
+          if (tabChecked === tabTotal) {
+            badge.textContent = tabChecked + '/' + tabTotal + ' ✓';
+            badge.classList.add('done');
+          } else {
+            badge.textContent = tabChecked + '/' + tabTotal;
+            badge.classList.remove('done');
+          }
+        }
+      });
+    }
+
+    // 5. Quiz Check & Reset Logic (§4.C.3)
+    function gradeQuiz(qEl) {
+      var key = 0, hit = 0, wrong = 0;
+      qEl.querySelectorAll('.quiz-options li').forEach(function (li) {
+        var isKey = li.getAttribute('data-correct') === 'true';
+        var picked = li.querySelector('input[type="checkbox"]').checked;
+        li.setAttribute('data-picked', picked ? 'true' : 'false');
+        if (isKey) key++;
+        if (isKey && picked) hit++;
+        if (!isKey && picked) wrong++;
+      });
+      var res = qEl.querySelector('.quiz-result');
+      if (!res) return;
+      var perfect = (hit === key && wrong === 0);
+      res.setAttribute('data-state', perfect ? 'perfect' : 'partial');
+      res.textContent = perfect
+        ? 'All ' + key + ' correct options selected, and no incorrect ones.'
+        : 'You found ' + hit + ' of ' + key + ' correct options' + (wrong ? ' and selected ' + wrong + ' incorrect ' + (wrong === 1 ? 'option' : 'options') : '') + '.';
+      res.hidden = false;
+    }
+
+    function clearGrade(qEl) {
+      qEl.querySelectorAll('.quiz-options li').forEach(function (li) { li.removeAttribute('data-picked'); });
+      var res = qEl.querySelector('.quiz-result');
+      if (res) { res.hidden = true; res.textContent = ''; res.removeAttribute('data-state'); }
+    }
+
+    document.querySelectorAll('.quiz').forEach(function (qEl) {
+      shuffleOptions(qEl);
+      var qid = qEl.getAttribute('data-quiz');
+      var checkBtn = qEl.querySelector('.btn-check');
+      var resetBtn = qEl.querySelector('.btn-reset');
+      var expEl = qEl.querySelector('.quiz-explanation');
+
+      checkBtn.addEventListener('click', function () {
+        gradeQuiz(qEl);
+        qEl.classList.add('evaluated');
+        checkBtn.hidden = true;
+        resetBtn.hidden = false;
+        expEl.hidden = false;
+
+        var rev = getReviewed();
+        if (rev.indexOf(qid) === -1) {
+          rev.push(qid);
+          saveReviewed(rev);
+        }
+        updateProgress();
+      });
+
+      resetBtn.addEventListener('click', function () {
+        clearGrade(qEl);
+        qEl.classList.remove('evaluated');
+        checkBtn.hidden = false;
+        resetBtn.hidden = true;
+        expEl.hidden = true;
+
+        qEl.querySelectorAll('input[type="checkbox"]').forEach(function (cb) {
+          cb.checked = false;
+        });
+        shuffleOptions(qEl);
+
+        var rev = getReviewed();
+        var idx = rev.indexOf(qid);
+        if (idx !== -1) {
+          rev.splice(idx, 1);
+          saveReviewed(rev);
+        }
+        updateProgress();
+      });
+    });
+
+    // 6. Two-Step Global Reset (Zero Modals §4.C.2)
+    var globalResetBtn = document.getElementById('reset-progress-btn');
+    var resetTimer = null;
+    if (globalResetBtn) {
+      globalResetBtn.addEventListener('click', function () {
+        var confirming = this.getAttribute('data-confirming') === 'true';
+        if (!confirming) {
+          this.setAttribute('data-confirming', 'true');
+          this.classList.add('btn-danger');
+          this.textContent = 'Confirm Reset?';
+          var self = this;
+          resetTimer = setTimeout(function () {
+            self.removeAttribute('data-confirming');
+            self.classList.remove('btn-danger');
+            self.textContent = '↺ Reset';
+          }, 3500);
+        } else {
+          clearTimeout(resetTimer);
+          this.removeAttribute('data-confirming');
+          this.classList.remove('btn-danger');
+          this.classList.add('btn-success');
+          this.textContent = '✓ Reset!';
+          saveReviewed([]);
+
+          document.querySelectorAll('.quiz').forEach(function (qEl) {
+            clearGrade(qEl);
+            qEl.classList.remove('evaluated');
+            var checkBtn = qEl.querySelector('.btn-check');
+            var resetBtn = qEl.querySelector('.btn-reset');
+            var expEl = qEl.querySelector('.quiz-explanation');
+            if (checkBtn) checkBtn.hidden = false;
+            if (resetBtn) resetBtn.hidden = true;
+            if (expEl) expEl.hidden = true;
+            qEl.querySelectorAll('input[type="checkbox"]').forEach(function (cb) { cb.checked = false; });
+            shuffleOptions(qEl);
+          });
+
+          updateProgress();
+
+          var self = this;
+          setTimeout(function () {
+            self.classList.remove('btn-success');
+            self.textContent = '↺ Reset';
+          }, 1500);
+        }
+      });
+    }
+
+    // 7. Initial Hash Handling & Active Tab Recovery
+    var hash = window.location.hash;
+    var activated = false;
+    if (hash) {
+      var targetEl = null;
+      try { targetEl = document.getElementById(decodeURIComponent(hash.slice(1))); } catch (e) {}
+      if (targetEl) {
+        var panel = targetEl.closest('.tab-panel');
+        if (panel) {
+          switchTab(panel.id, false);
+          activated = true;
+          setTimeout(function () {
+            targetEl.scrollIntoView();
+          }, 100);
+        }
+      }
+    }
+    if (!activated) {
+      var savedTab = null;
+      try { savedTab = localStorage.getItem(ACTIVE_TAB_KEY); } catch (e) {}
+      if (savedTab && document.getElementById(savedTab)) {
+        switchTab(savedTab, false);
+      } else if (tabPanels.length > 0) {
+        switchTab(tabPanels[0].id, false);
+      }
+    }
+
+    updateProgress();
+  })();
+</script>
+</body>
+</html>
